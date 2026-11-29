@@ -3034,22 +3034,21 @@ var TEAMMATES = [
   {
     id: "openbot", name: "OpenBot", kind: "openbot.run", maker: "Nightly Labs",
     group: "byo", hosts: ["theirs", "yours"],
-    hostq: "hosted server from €24–30/mo ⚠ · your Linux server or Docker · free on your own computer for personal use",
+    hostq: "hosted server €30, €50 or €100 a month, or €24, €40 or €80 billed yearly · your Linux server or Docker · free on your own computer for personal use",
     bots: "many", botsq: "roles, messaging, handoffs and shared files · people and bots in shared channels",
     models: "Claude, ChatGPT (via Codex) and Gemini plans · Grok, Cursor, OpenCode and other agents · ACP agents · OpenAI-compatible endpoints · Ollama and LM Studio",
     approval: "full", approvalq: "agents run with danger-full-access and approvalPolicy never after first-launch consent · approval steps available inside workflows",
-    privacy: "your computer or their EU server · training not stated ⚠ · analytics on in some regions ⚠",
-    privacyq: "your model provider's terms apply to prompts · basic events and error reports are sent even with analytics off · the privacy and analytics docs disagree on the default",
-    portability: "local SQLite store · data export from the account menu, format not stated ⚠ · imports Grok Bot exports ⚠",
-    chat: "Slack ⚠ (in development) · iPhone and Android apps · Chrome extension",
-    license: "PolyForm Noncommercial 1.0.0 (source available, not OSI) · commercial license from €7.20/member/mo",
+    privacy: "your computer or their EU server · own training not stated · account analytics on by default only in the US, MX, AU, NZ and JP",
+    privacyq: "anonymous install-ID events and error reports are sent even with analytics off · mobile analytics on by default · Google user data never used for training · your model provider's terms apply to prompts",
+    portability: "local ZIP export of agent profiles, conversations, queues and attachments, without credentials · imports Grok Bot agents and Hermes profiles, with instructions, skills, routines and memories",
+    chat: "Slack · Discord · Telegram · WhatsApp · iPhone and Android apps · Chrome extension",
+    license: "PolyForm Noncommercial 1.0.0 (source available, not OSI) · commercial license €10/mo, or €25/mo for a team of two",
     maturity: "README calls it production-ready",
     note: "A desktop workspace that runs Codex, Claude Code, Gemini and other agents as named teammates, each with its own workspace. Free on your own computer for personal use; a hosted server or your own Linux box keeps them running. Agents get full access to the machine by default.",
     url: "https://openbot.run/",
     privacyUrl: "https://github.com/nightly-labs/openbot/blob/main/PRIVACY.md",
     repo: "https://github.com/nightly-labs/openbot",
-    status: "partial",
-    caveat: "Slack support and the Grok Bot import come from the README only; the privacy and analytics docs disagree on the analytics default, and the export format isn't documented."
+    status: "verified"
   },
   {
     id: "mausbot", name: "MausBot", kind: "mausbot.com", maker: "Milind Soni (OpenMausBot)",
@@ -3058,9 +3057,9 @@ var TEAMMATES = [
     bots: "many", botsq: "bots run in parallel, each in its own channel · Team plan shares bots, with private chats",
     models: "Claude, Codex and Grok CLI sign-ins · Cursor, Copilot, Kiro, Devin, OpenCode and ~10 more agents · OpenRouter, DeepSeek or any OpenAI- or Anthropic-compatible API",
     approval: "depends", approvalq: "shell commands and file edits show Allow / Deny cards · the FAQ says coverage depends on the engine and tool",
-    privacy: "your computer or their cloud · training not stated ⚠ · analytics, opt-out",
-    privacyq: "PostHog usage analytics, off in Settings · the privacy policy says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
-    portability: "encrypted .ombbackup file, without saved sign-ins · data folder at ~/.openmausbot",
+    privacy: "your computer or their cloud · training not stated · analytics on by default, opt-out",
+    privacyq: "PostHog product analytics, off in Settings → General → Usage analytics · the privacy policy still says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
+    portability: "encrypted .ombbackup file, without saved sign-ins · imports Grok Bot bots, each writing its own JSON export; routines arrive paused · skills and MCP servers from Claude Code, Codex, Cursor, Gemini, Hermes and OpenClaw · data folder at ~/.openmausbot",
     chat: "Slack on Max and Team plans · Telegram and iMessage coming soon · phone apps by invite",
     license: "Apache-2.0",
     maturity: "~29k GitHub stars · Windows signing pending",
@@ -3069,7 +3068,7 @@ var TEAMMATES = [
     privacyUrl: "https://mausbot.com/privacy",
     repo: "https://github.com/milind-soni/OpenMausBot",
     status: "partial",
-    caveat: "The privacy policy says the apps carry no third-party analytics SDKs, while the docs and repo describe PostHog analytics; training isn't addressed."
+    caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off."
   },
   {
     id: "rakazo", name: "Rakazo", kind: "rakazo.com", maker: "Elie Steinbock",
@@ -3078,9 +3077,9 @@ var TEAMMATES = [
     bots: "many", botsq: "a different model per bot · bots delegate to each other and work in groups",
     models: "Claude Pro/Max and eligible ChatGPT plans · API keys · OpenRouter · Grok · Ollama and LM Studio",
     approval: "asks",
-    privacy: "US, or your server · training not stated ⚠ · analytics, opt-out not stated",
-    privacyq: "PostHog pseudonymous product analytics · doesn't sell personal information",
-    portability: "account zip export and import, e.g. between rakazo.com and your server · per-bot JSON export · imports OpenClaw, Hermes, Grok Bot and ChatGPT",
+    privacy: "US, or your server · training not stated · hosted analytics, no opt-out; none when self-hosted",
+    privacyq: "pseudonymous PostHog usage events on the hosted service · self-hosted installs send nothing unless the operator sets ANALYTICS_PROVIDER · terms limit content use to providing the service · doesn't sell personal information",
+    portability: "account zip export and import, e.g. between rakazo.com and your server · imports Grok Bot, OpenClaw, Hermes and pasted ChatGPT, Claude or Gemini text · per-bot JSON export · imported routines arrive paused",
     chat: "Slack · Teams · Telegram, WhatsApp, iMessage and SMS when self-hosted",
     license: "Apache-2.0",
     maturity: "v0.16.0 on 24 Nov 2026 · Android app 1.0.22",
@@ -3088,8 +3087,7 @@ var TEAMMATES = [
     url: "https://rakazo.com/",
     privacyUrl: "https://rakazo.com/privacy",
     repo: "https://github.com/elie222/rakazo",
-    status: "partial",
-    caveat: "The privacy policy doesn't address training, and the hosted Telegram and WhatsApp routes aren't verified yet.",
+    status: "verified",
     approvalq: "starts in Auto, which asks before changing, paying for or sending anything until an approval model is set · payments, saved logins and bot-instruction changes always ask · Never ask is opt-in"
   },
   {
@@ -3101,7 +3099,7 @@ var TEAMMATES = [
     approval: "full",
     privacy: "EU, or your server · providers barred from training · app analytics, no opt-out",
     privacyq: "PostHog on the web and in the iOS app, with crash reports linked to your account · Rerun's own training not stated",
-    portability: "share-link copy with soul, skills, schedules and triggers · tables as CSV or JSON · no account export stated",
+    portability: "share-link copy with soul, skills, schedules and triggers · imports OpenClaw, Hermes, Grok (grok.com) or any agent over a temporary MCP link · tables as CSV or JSON · no account export stated",
     chat: "no chat-app channel · web, desktop and iPhone apps · WhatsApp from your own number, a $9/mo Cloud add-on",
     license: "AGPL-3.0",
     maturity: "v0.26.4 on 28 Nov 2026",
@@ -3115,13 +3113,13 @@ var TEAMMATES = [
   {
     id: "brigade", name: "Brigade", kind: "brigade.lol", maker: "Brigade",
     group: "byo", hosts: ["theirs", "yours"],
-    hostq: "cloud computer from Boat at $15–99/mo · your own server with Docker Compose, a starting point rather than a turnkey install ⚠ · free on your own computer",
+    hostq: "cloud computer from Boat at $15–99/mo · your own server with Docker Compose, a starting point the team stopped running on 20 Oct 2026 · free on your own computer",
     bots: "many", botsq: "one job per teammate, each with its own apps, memory and rules · shared workspace memory · invite people",
     models: "Claude plans via Claude Code · ChatGPT plans via Codex · model chosen per teammate",
     approval: "full",
     privacy: "EU · no training · analytics without content",
     privacyq: "Neon (Frankfurt) and Boat · pseudonymous PostHog analytics, opt-out not stated",
-    portability: "skill import from SKILL.md, .zip or GitHub · library file downloads · no workspace export stated",
+    portability: "skill import from SKILL.md, .skill, .zip or GitHub · library file downloads · no workspace export or agent import stated",
     chat: "no chat-app channel · dashboard and phone web app · each teammate can have its own email address",
     license: "MIT",
     maturity: "v0.7.0 on 27 Nov 2026 · 0.x, anything may still change",
@@ -3129,20 +3127,19 @@ var TEAMMATES = [
     url: "https://www.brigade.lol/",
     privacyUrl: "https://www.brigade.lol/privacy",
     repo: "https://github.com/gmpetrov/brigade",
-    status: "partial",
-    caveat: "Self-hosting on your own server is documented as a starting point the team ran for a week, not a turnkey install.",
+    status: "verified",
     approvalq: "commands, files and its browser run without asking on its computer · app writes allowed by default · outside email and PR merges wait for you"
   },
   {
     id: "munder", name: "Munder Difflin", kind: "munderdiffl.in", maker: "HarnessMD (Chaitanya Giri)",
     group: "byo", hosts: ["theirs", "yours"],
-    hostq: "Cloud Office on the Max plan from $138/mo, opening one account at a time ⚠ · your own always-on Mac or Linux box ⚠",
+    hostq: "Cloud Office on the Max plan from $138/mo, shipped 13 Nov 2026 and opening one account at a time · your own Mac, Windows or Linux machine kept awake; no headless server guide",
     bots: "many", botsq: "named agents with roles and faces · a supervisor agent (Michael) assigns the work · shared office memory",
     models: "Claude Code, Codex, Gemini CLI, Antigravity, Grok and 7 more CLIs on your own plans · API keys · Ollama, LM Studio and vLLM",
-    approval: "full", approvalq: "new agents start in each CLI's bypass or yolo mode, per its source code ⚠ · writes skipDangerousModePermissionPrompt into your global ~/.claude/settings.json · Codex keeps its sandbox",
-    privacy: "your computer or Fly.io · training not stated ⚠ · usage data required ⚠",
-    privacyq: "usage events and monthly token counts can't be turned off from v0.5.8 · older docs describe a Settings toggle and DO_NOT_TRACK · builds from source send nothing · prompts and files aren't sent to HarnessMD",
-    portability: "agents, memory and tasks are plain files in a folder you choose · agent export files without keys",
+    approval: "full", approvalq: "new agents start in each CLI's auto or bypass mode: Claude bypassPermissions, Gemini yolo, Codex never asks but stays sandboxed · a pre-checked first-run toggle, overridable per agent · pre-accepts Claude Code's bypass warning in your global ~/.claude/settings.json on every Claude launch",
+    privacy: "your computer or their Fly.io cloud · training not stated · usage data required in official builds ⚠",
+    privacyq: "the privacy policy says usage events and token counts can't be turned off from v0.5.8 and DO_NOT_TRACK is ignored · TELEMETRY.md and the source still show a Settings opt-out ⚠ · builds from source send nothing · prompts and files aren't sent to HarnessMD",
+    portability: "agents, memory and tasks are plain files in a folder you choose · agent export files without keys · imports only its own hire manifests",
     chat: "Slack threads · Telegram · email · no phone app yet",
     license: "MIT (Classic) · Pro edition is closed source",
     maturity: "v0.5.10 installers, 17 Nov 2026 · ~10k GitHub stars",
@@ -3151,7 +3148,7 @@ var TEAMMATES = [
     privacyUrl: "https://harnessmd.com/privacy",
     repo: "https://github.com/HarnessMD/munder-difflin",
     status: "partial",
-    caveat: "The permission defaults come from the source code, not the docs. Its docs disagree on telemetry opt-out, accounts and the current version, and the Cloud Office is still opening."
+    caveat: "Its privacy policy, TELEMETRY.md and source code disagree on whether usage data can be turned off; the privacy policy, the newest of the three, says it can't. Permission defaults come from the source code and first-run screen."
   },
   {
     id: "orca", name: "Orca Bots", kind: "orca.dev · beta", maker: "Stably AI (YC)",
@@ -3176,13 +3173,13 @@ var TEAMMATES = [
   {
     id: "grokbot", name: "Grok Bot", kind: "x.ai/bot", maker: "xAI",
     group: "vendor", hosts: ["vendor"],
-    hostq: "$30, $100 or $200/mo on x.ai ⚠, or included with some X and SuperGrok plans · one cloud computer shared by your bots",
+    hostq: "included with X Subscription Premium $30, Super $100 or Ultra $200 a month, also per team seat · not in Free or Plus · one cloud computer shared by your bots",
     bots: "many", botsq: "~50 bots per account, six per group chat · bots bring in other bots · share a bot with your team",
     models: "Grok Bot picks the model per task, first- or third-party · own keys not stated",
     approval: "asks", approvalq: "Auto Review on by default · Ask first and Allow automatically rules, Ask first wins · routine email waits as a draft",
-    privacy: "US cloud · no training in Privacy Mode ⚠ · no telemetry feed",
-    privacyq: "training follows your Cursor account's Privacy Mode, default not stated · requests may go to third-party models on Cursor's sub-processor list · xAI's own policy wasn't readable",
-    portability: "export not stated ⚠ · templates share identity, skills and routines by link · import in Settings",
+    privacy: "US cloud · no training in Cursor Privacy Mode; individual default not stated ⚠ · no customer telemetry feed",
+    privacyq: "training opt-out follows your Cursor account; Privacy Mode is on by default for Enterprise teams · requests may go to third-party models on Cursor's sub-processor list · Legacy Privacy Mode isn't supported",
+    portability: "no self-serve export · OpenBot, MausBot and Rakazo import bots that write out their own setup · templates share skills and routines, not memory · per-file downloads",
     chat: "Slack · Teams · X and X Chat · Google Meet, Zoom and Teams calls",
     license: "proprietary",
     maturity: "out of beta (Grok Bot 1.0)",
@@ -3190,18 +3187,18 @@ var TEAMMATES = [
     url: "https://x.ai/bot",
     privacyUrl: "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
     status: "partial",
-    caveat: "The x.ai prices and the docs' plan list don't line up, export isn't documented, and the Privacy Mode default isn't stated. The docs defer to Cursor's privacy terms; xAI's own policy blocked our fetch."
+    caveat: "The default Privacy Mode for individual accounts isn't published; Enterprise teams default to on."
   },
   {
     id: "duet", name: "Claude Duet", kind: "claude.com · research preview", maker: "Anthropic",
     group: "vendor", hosts: ["vendor"],
-    hostq: "included with Pro, Max and Ultra plans ⚠ · its own cloud computer · shares your plan's usage limits",
+    hostq: "included with Pro, Max and Ultra at no extra cost during the preview · not Team or Enterprise yet · its own cloud computer · shares your plan's usage limits",
     bots: "one", botsq: "one ongoing thread, with topic channels that share memory",
     models: "Opus 5.5 · no model choice or own keys",
-    approval: "asks", approvalq: "asks before sending, paying, signing or deleting · some actions blocked even with approval · scheduled tasks may run without asking ⚠",
-    privacy: "Anthropic cloud · training follows your Claude setting · telemetry not stated ⚠",
-    privacyq: "opt out under Settings → Privacy · deleted chats removed within 30 days · Duet never sees your passwords",
-    portability: "export not stated ⚠ · memory, skills and apps shared with your Claude account",
+    approval: "asks", approvalq: "asks before sending, paying, signing or deleting · payments, deletions and account creation can't be set to stop asking · scheduled tasks may not ask first ⚠",
+    privacy: "Anthropic cloud · training follows your Claude setting · no Duet telemetry setting documented",
+    privacyq: "opt out of training under Settings → Privacy · usage and log data collected under Anthropic's privacy policy; only analytics cookies can be refused · deleted chats removed within 30 days · Duet never sees your passwords",
+    portability: "Claude's data export doesn't say whether it includes Duet · memory, skills and apps shared with your Claude account · deleting your history or account wipes it",
     chat: "its own iOS and Android app, and claude.ai on the web · Slack only as a connected app",
     license: "proprietary",
     maturity: "research preview since 21 Oct 2026 · waitlist · US, India, Indonesia, Brazil and Japan",
@@ -3209,7 +3206,7 @@ var TEAMMATES = [
     url: "https://claude.com/product/claude-duet",
     privacyUrl: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
     status: "partial",
-    caveat: "Pages disagree on whether Ultra is included. Only the Academy tutorial covers schedules, and no page states export or a telemetry setting."
+    caveat: "Anthropic's Academy tutorial says scheduled tasks won't always ask first, while the safety article says routines keep the same safeguards."
   },
   {
     id: "dots", name: "dots", kind: "ChatGPT", maker: "OpenAI",
@@ -3228,26 +3225,25 @@ var TEAMMATES = [
     url: "https://openai.com/index/introducing-dots/",
     privacyUrl: "https://help.openai.com/articles/20001529",
     status: "partial",
-    caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price didn't render on the official plan page."
+    caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price couldn't be read: the pages sit behind a bot check."
   },
   {
     id: "muse", name: "Muse", kind: "muse.ai", maker: "Meta",
     group: "vendor", hosts: ["vendor"],
-    hostq: "free tier plus paid plans, prices not published ⚠ · a persistent cloud VM per person",
+    hostq: "free with a weekly limit, Power $20/mo or Maximum $100/mo · one-off token top-ups · a persistent cloud VM per person · subscriptions in limited testing",
     bots: "one", botsq: "one agent per person, with side chats and spaces",
     models: "Muse Spark · no model choice or own keys",
     approval: "asks", approvalq: "a separate Sentinel agent approves anything that reaches the internet · asks before sending or buying · per-connector permissions",
     privacy: "Meta cloud · trains by default, opt-out · activity data, no switch stated",
     privacyq: "the opt-out also covers past chats · conversations kept from Meta ad systems · resetting Muse deletes its data",
-    portability: "MEMORY.md-style memory files you can read and edit · export not stated ⚠",
+    portability: "Download your Muse data: chats, files and agent info · MEMORY.md, Soul.md and Identity.md you can read and edit · account export via Accounts Center",
     chat: "WhatsApp (testing, limited countries) · iOS, Android, web and desktop",
     license: "proprietary",
     maturity: "US since 8 Sep 2026 · UK since 23 Nov 2026",
     note: "Meta's personal agent on a dedicated cloud computer with a browser, files and a terminal. It keeps working on schedules and events after you close the app, and a separate Sentinel agent checks what it sends out.",
     url: "https://muse.ai/",
     privacyUrl: "https://muse.ai/privacy",
-    status: "partial",
-    caveat: "Plan prices aren't published on a readable official page, and export isn't documented."
+    status: "verified"
   }
 ];
 
