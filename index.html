@@ -4110,7 +4110,7 @@ function tmHostTags(r){
 // counts live inside the function: the init IIFE renders this tab before any
 // top-level assignment down here has run.
 function tmBrief(r, key){
-  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, privacy: 3, portability: 2, chat: 3 }[key];
+  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, privacy: 3, chat: 3 }[key];
   return cellMeta(r[key].split(' \u00b7 ').slice(0, keep).join(' \u00b7 '));
 }
 function tmRow(r){
@@ -4124,7 +4124,6 @@ function tmRow(r){
     '<td><span class="loc">' + tmBrief(r, 'models') + '</span></td>' +
     '<td>' + badge(r.approval, TEAMMATE_APPROVAL[r.approval].label) + '<span class="loc">' + tmBrief(r, 'approvalq') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'privacy') + '</span></td>' +
-    '<td><span class="loc">' + tmBrief(r, 'portability') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'chat') + '</span></td></tr>';
 }
 function renderTeammates(){
@@ -4136,9 +4135,9 @@ function renderTeammates(){
   var host = document.getElementById('tmMatrix');
   if (!host) return;
   var rows = tmRows();
-  var cols = 8;
+  var cols = 7;
   var html = '<table><caption class="sr-only">AI teammates: each row is an app that keeps named agents working while you are away, grouped by whose agent does the work</caption><thead><tr><th class="pm-tool-h">App</th>' +
-    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Privacy', 'Take it with you', 'Chat apps'].map(function(l){
+    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Privacy', 'Chat apps'].map(function(l){
       return '<th><span class="chd">' + esc(l) + '</span></th>';
     }).join('') + '</tr></thead><tbody>';
   Object.keys(TEAMMATE_GROUP).forEach(function(g){
@@ -4163,7 +4162,7 @@ function renderTeammates(){
       ['Models', esc(sel.models)],
       ['Approval by default', badge(sel.approval, TEAMMATE_APPROVAL[sel.approval].label, true) + '<span class="loc">' + cellMeta(sel.approvalq) + '</span>'],
       ['Privacy', esc(sel.privacy) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
-      ['Take it with you', esc(sel.portability)],
+      ['Portability', esc(sel.portability)],
       ['Chat apps', esc(sel.chat)],
       ['License', esc(sel.license)],
       ['Maturity', esc(sel.maturity)]
