@@ -132,6 +132,33 @@ function collectSourceClaims(data = loadIndexContext()) {
     });
   });
 
+  // AI teammates: one claim per row, plus its privacy page and repository
+  // when the detail panel links them separately.
+  (data.TEAMMATES || []).forEach(row => {
+    pushClaim(claims, {
+      id: `teammate/${row.id}`,
+      scope: 'teammate',
+      field: 'url',
+      url: row.url,
+      status: row.status === 'verified' ? null : row.status,
+      caveat: row.caveat || null,
+      entry: row
+    });
+    [['privacyUrl', 'teammate-privacy'], ['repo', 'teammate-repo']].forEach(([field, scope]) => {
+      if (!(field in row)) return;
+      pushClaim(claims, {
+        id: `${scope}/${row.id}`,
+        scope,
+        field,
+        url: row[field],
+        status: null,
+        optional: true,
+        entry: row,
+        parent: row
+      });
+    });
+  });
+
   return claims;
 }
 

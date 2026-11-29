@@ -23,11 +23,14 @@ Only add a `PROVENANCE.claims[...]` override when the defaults are not enough.
 | ADE row | `ade/<adeId>` |
 | ADE repository link | `ade-repo/<adeId>` |
 | ADE pricing link | `ade-price/<adeId>` |
+| Bots (AI teammates) row | `teammate/<appId>` |
+| Bots privacy link | `teammate-privacy/<appId>` |
+| Bots repository link | `teammate-repo/<appId>` |
 
 Defaults already resolve most metadata from the corpus:
 
 - `sourceUrl` defaults to the row or cell `url` (or `freeUrl` for free-tier claims)
-- `checkedAt` defaults to the claim scope's `PROVENANCE.scopeCheckedAt` date when one is set (the ADE tab uses this), otherwise `PROVENANCE.defaultCheckedAt`
+- `checkedAt` defaults to the claim scope's `PROVENANCE.scopeCheckedAt` date when one is set (the ADE and Bots tabs use this), otherwise `PROVENANCE.defaultCheckedAt`
 - `corpusUpdatedAt` is optional, but when present it records the corpus refresh date that `checkedAt` must not predate
 - `sourcePublisher` defaults from the hostname map, falling back to the hostname itself
 - `evidenceLevel` defaults to `primary-docs`, unless the claim is already marked `partial` / `unverified`
