@@ -21,7 +21,7 @@ Everything still renders from a single `index.html` file—no framework or build
 | **Provider matrix** | Can a tool use your API key, subscription sign-in, or a built-in provider connection? |
 | **Infrastructure** | Which hosting and database platforms provide the capabilities you need, what is free, and what their agent integrations can change or delete? |
 
-The Harness layers reference covers Claude, Codex/ChatGPT, Goose, Hermes Agent, Osaurus, Gemini CLI, Grok Build, Cursor, OpenCode, OpenClaw, GitHub Copilot, Zed, and Pi. Jan appears only in the provider matrix. The provider and infrastructure matrices cover a broader set of AI tools and infrastructure providers. The ADE tab covers ten multi-vendor ADEs: Claude Squad, Conductor, Emdash, Maestro, Nimbalyst, Orca, Paseo, Superset, T3 Code, and Termic. Single-vendor apps and sunset projects are left out on purpose.
+The Harness layers reference covers Claude, Codex/ChatGPT, Goose, Hermes Agent, Osaurus, Gemini CLI, Grok Build, Cursor, OpenCode, OpenClaw, GitHub Copilot, Zed, and Pi. Jan appears only in the provider matrix. The provider and infrastructure matrices cover a broader set of AI tools and infrastructure providers. The ADE tab covers nine multi-vendor ADEs, including Claude Squad, Emdash, Maestro, Nimbalyst, Orca, Paradev, Paseo, T3 Code, and Termic. Single-vendor apps and sunset projects are left out on purpose.
 
 ## Run locally
 

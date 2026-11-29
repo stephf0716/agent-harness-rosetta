@@ -467,6 +467,7 @@
 <header class="title">
   <h1>Provider<br><span class="dim">Compatibility Matrix</span></h1>
   <p class="lede">This table shows which tools will take a ChatGPT, Claude, Gemini, Copilot, Grok or OpenRouter account, which want an API key instead, and which won't connect at all. Turn off the credentials you don't have and the rows narrow to what you can use. When a tool reaches a provider through another agent, the cell names that agent. Tap a row for details and the vendor's docs.</p>
+  <p class="lede">Google moved individual Gemini CLI users, including Google AI Pro and Ultra subscribers, to Antigravity CLI. Gemini CLI still serves Code Assist Standard and Enterprise accounts and paid API keys. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/">Google's migration notice</a></p>
 </header>
 
 <nav class="legend" aria-label="Connection type legend" id="pmLegend"></nav>
@@ -561,7 +562,7 @@
 // from these constants. CLOSED lists the tool ids grouped as closed source.
 // ---------------------------------------------------------------------------
 // Edit the build stamp here only — the masthead and footer both render from it.
-var BUILD = { version: "v25", compiled: "july 2026", updated: "24 oct 2026" };
+var BUILD = { version: "v26", compiled: "july 2026", updated: "29 nov 2026" };
 
 // Provenance is intentionally incremental: existing rows and cells keep their
 // current `url`, `status` and `freeStatus` fields, while this metadata block
@@ -579,7 +580,6 @@ var PROVENANCE = {
     "antigravity.google": "Google",
     "brave.com": "Brave",
     "code.claude.com": "Anthropic",
-    "conductor.build": "Conductor",
     "cursor.com": "Cursor",
     "developers.cloudflare.com": "Cloudflare",
     "developers.openai.com": "OpenAI",
@@ -610,15 +610,15 @@ var PROVENANCE = {
     "learn.chatgpt.com": "OpenAI",
     "neon.com": "Neon",
     "nimbalyst.com": "Nimbalyst",
-    "onorca.dev": "Orca",
     "opencode.ai": "OpenCode",
+    "orca.dev": "Orca",
+    "paradev.com": "Paradev",
     "paseo.sh": "Paseo",
     "pi.dev": "Pi",
     "planetscale.com": "PlanetScale",
     "render.com": "Render",
     "runmaestro.ai": "Maestro",
     "supabase.com": "Supabase",
-    "superset.sh": "Superset",
     "t3.codes": "T3 Code",
     "tavily.com": "Tavily",
     "termic.dev": "Termic",
@@ -707,22 +707,39 @@ var PROVENANCE = {
       claimNote: "Connections use the underlying agents' authentication. Claude login, API keys, and OpenRouter routing are documented in docs/user/providers-claude.md; Gemini sign-in and API keys in docs/user/providers-antigravity.md; OpenAI API keys and Copilot access through the OpenCode integration and OpenCode's provider docs."
     },
     "tool/orca": {
-      checkedAt: "2026-10-01",
-      corpusUpdatedAt: "2026-10-01",
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29",
       evidenceLevel: "partial",
       claimNote: "Cells follow the agents Orca launches and the sign-in methods those agents document; Orca doesn't document each provider route itself."
     },
     "tool/superset": {
-      checkedAt: "2026-10-01",
-      corpusUpdatedAt: "2026-10-01",
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29",
       evidenceLevel: "partial",
-      claimNote: "Cells follow the agents Superset launches and the sign-in methods those agents document; Superset doesn't document each provider route itself."
+      claimNote: "Paradev documents which agents it launches and delegates authentication to them. Individual sign-in routes follow each agent's own documentation."
     },
-    "tool/conductor": {
-      checkedAt: "2026-10-01",
-      corpusUpdatedAt: "2026-10-01",
-      evidenceLevel: "partial",
-      claimNote: "Claude, ChatGPT and OpenRouter routes come from Conductor's providers guide. The Gemini, Grok and Copilot cells follow OpenCode's documented providers and are not described by Conductor itself."
+    "ade/superset": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
+    },
+    "ade-repo/superset": {
+      checkedAt: "2026-11-29"
+    },
+    "ade-price/superset": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
+    },
+    "ade/orca": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
+    },
+    "ade/t3": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
+    },
+    "ade-price/t3": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
     },
     "tool/emdash": {
       checkedAt: "2026-10-01",
@@ -799,6 +816,10 @@ var PROVENANCE = {
     },
     "port-hooks/cursor": {
       claimNote: "The hooks.json format and Claude hook loading come from summaries of Cursor's hooks and third-party hooks pages, which could not be loaded in this pass; the full event list is unconfirmed."
+    },
+    "port-hooks/opencode": {
+      checkedAt: "2026-11-29",
+      corpusUpdatedAt: "2026-11-29"
     },
     "permissions/hermes": {
       checkedAt: "2026-08-26"
@@ -919,6 +940,9 @@ var PROVENANCE = {
 // What's new, newest first. Reader-facing changes only — not copy edits or
 // tooling. `tabs` lists the tabs an entry touched; each renders as a link.
 var CHANGES = [
+  { date: "2026-11-29", tabs: ["ades", "providers"], text: "Conductor leaves the comparisons after joining Meta. Superset is now Paradev, with updated pricing and chat support, and Orca moves to orca.dev." },
+  { date: "2026-11-29", tabs: ["providers"], text: "Gemini CLI sign-in now specifies Code Assist Standard and Enterprise. Individual accounts moved to Antigravity CLI." },
+  { date: "2026-11-29", tabs: ["portability"], text: "OpenCode's Hooks cell now covers both the V1 and V2 plugin APIs." },
   { date: "2026-10-24", tabs: ["portability"], text: "Portability gains a Hooks column: which harnesses have hooks, and which load Claude Code's hook files." },
   { date: "2026-10-23", tabs: ["harness"], text: "The guide to which layer you need now opens the Harness layers tab instead of closing it." },
   { date: "2026-10-23", tabs: ["harness", "portability"], text: "Agent Skills now belongs to the Agentic AI Foundation, the same neutral home as MCP and AGENTS.md, after Anthropic donated it on 22 October." },
@@ -1064,7 +1088,7 @@ var TOOLS = [
       copilot: { method: "oauth", via: "OpenCode" },
       openrouter: { method: "apikey", via: "Claude Code / OpenCode" }
     },
-    note: "An open-source control surface for Codex, Claude Code, Cursor, Grok Build, OpenCode, and Antigravity. Uses the connected agents' credentials: ChatGPT through Codex, Claude through Claude Code, Google/Gemini through Antigravity, and Grok through Grok Build. GitHub Copilot sign-in is indirect through OpenCode. API keys and custom endpoints are configured per agent; OpenRouter works through a Claude Code router configuration or OpenCode. Available as desktop, web, and mobile apps.",
+    note: "An open-source control surface for coding agents, including ACP agents. It uses the connected agents' credentials: ChatGPT through Codex, Claude through Claude Code, Gemini through Antigravity, and Grok through Grok Build. GitHub Copilot sign-in is indirect through OpenCode. API keys and custom endpoints are configured per agent. OpenRouter works through a Claude Code router configuration or OpenCode. Available as desktop, web, and mobile apps.",
     url: "https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md"
   },
   {
@@ -1077,40 +1101,27 @@ var TOOLS = [
     id: "orca", name: "Orca", kind: "Desktop + mobile",
     support: {
       chatgpt: [{ method: "oauth", via: "Codex" }, { method: "apikey", via: "Codex" }],
-      gemini: [{ method: "oauth", via: "Gemini CLI" }, { method: "apikey", via: "Gemini CLI" }],
+      gemini: [{ method: "oauth", via: "Gemini CLI (Code Assist Standard or Enterprise)" }, { method: "apikey", via: "Gemini CLI (paid key)" }],
       grok: [{ method: "oauth", via: "Grok Build" }, { method: "apikey", via: "OpenCode / Pi" }],
       claude_sub: [{ method: "oauth", via: "Claude Code" }, { method: "apikey", via: "Claude Code" }],
       copilot: { method: "oauth", via: "Copilot CLI" },
       openrouter: [{ method: "oauth", via: "Pi" }, { method: "apikey", via: "OpenCode / Pi" }]
     },
     note: "An ADE that runs each agent's own CLI in a terminal, with Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build, OpenCode and Pi among its presets. It has no sign-in of its own: ChatGPT connects through Codex, Claude through Claude Code, Gemini through Gemini CLI, Copilot through Copilot CLI, and API keys or OpenRouter through OpenCode or Pi.",
-    url: "https://www.onorca.dev/docs/agents/supported"
+    url: "https://orca.dev/docs/agents/supported"
   },
   {
-    id: "superset", name: "Superset", kind: "Desktop + mobile",
+    id: "superset", name: "Paradev", kind: "Desktop + mobile",
     support: {
       chatgpt: [{ method: "oauth", via: "Codex" }, { method: "apikey", via: "Codex" }],
-      gemini: [{ method: "oauth", via: "Gemini CLI" }, { method: "apikey", via: "Gemini CLI" }],
+      gemini: [{ method: "oauth", via: "Gemini CLI (Code Assist Standard or Enterprise)" }, { method: "apikey", via: "Gemini CLI (paid key)" }],
       grok: [{ method: "oauth", via: "Grok Build" }, { method: "apikey", via: "OpenCode" }],
       claude_sub: [{ method: "oauth", via: "Claude Code" }, { method: "apikey", via: "Claude Code" }],
       copilot: { method: "oauth", via: "Copilot CLI" },
       openrouter: { method: "apikey", via: "Claude Code / OpenCode" }
     },
-    note: "An ADE that wraps the CLIs it launches — Claude Code, Codex, Gemini CLI, Copilot, Grok Build, OpenCode and twenty-odd more — so each provider connects the way that agent does. Its docs cover pointing Claude Code at OpenRouter, Bedrock, Vertex or Vercel's gateway.",
-    url: "https://docs.superset.sh/agent-integration"
-  },
-  {
-    id: "conductor", name: "Conductor", kind: "Desktop + iOS",
-    support: {
-      chatgpt: [{ method: "oauth", via: "Codex" }, { method: "apikey", via: "Codex" }],
-      gemini: { method: "apikey", via: "OpenCode" },
-      grok: { method: "apikey", via: "OpenCode" },
-      claude_sub: [{ method: "oauth", via: "Claude Code" }, { method: "apikey", via: "Claude Code" }],
-      copilot: { method: "oauth", via: "OpenCode" },
-      openrouter: { method: "apikey", via: "Claude Code / OpenCode" }
-    },
-    note: "A Mac ADE for Claude Code, Codex, OpenCode and Cursor. Claude takes a subscription, CLI login or API key, Codex takes ChatGPT sign-in or a key, and OpenRouter works by setting environment variables for Claude Code or a key for OpenCode. Cursor runs through Cursor's API with a Cursor key, which isn't one of the credentials here.",
-    url: "https://www.conductor.build/docs/guides/providers"
+    note: "Paradev (formerly Superset) runs Claude Code, Codex, Gemini CLI, Copilot, Grok Build, OpenCode and other agent CLIs with their existing credentials. Its docs cover pointing Claude Code at OpenRouter, Bedrock, Vertex or Vercel's gateway.",
+    url: "https://docs.paradev.com/agent-integration"
   },
   {
     id: "emdash", name: "Emdash", kind: "Desktop",
@@ -1181,7 +1192,7 @@ var TOOLS = [
     id: "claudesquad", name: "Claude Squad", kind: "Terminal UI",
     support: {
       chatgpt: [{ method: "oauth", via: "Codex" }, { method: "apikey", via: "Codex" }],
-      gemini: [{ method: "oauth", via: "Gemini CLI" }, { method: "apikey", via: "Gemini CLI" }],
+      gemini: [{ method: "oauth", via: "Gemini CLI (Code Assist Standard or Enterprise)" }, { method: "apikey", via: "Gemini CLI (paid key)" }],
       grok: { method: "apikey", via: "OpenCode" },
       claude_sub: [{ method: "oauth", via: "Claude Code" }, { method: "apikey", via: "Claude Code" }],
       copilot: { method: "oauth", via: "OpenCode" },
@@ -1192,7 +1203,7 @@ var TOOLS = [
   }
 ];
 
-var CLOSED = { antigravity: 1, chatgpt: 1, claude: 1, conductor: 1, cursor: 1, copilot: 1 };
+var CLOSED = { antigravity: 1, chatgpt: 1, claude: 1, cursor: 1, copilot: 1 };
 
 // ---------------------------------------------------------------------------
 // Harness matrix data. HARNESSES fixes the row order of the matrix and the
@@ -1884,13 +1895,13 @@ var PORTABILITY = [
              skills: { m: "reads", loc: ".claude/skills · .agents/skills" },
              mcp:    { m: "own", loc: "opencode.json" },
              hooks:  { m: "own", loc: "JS/TS plugins · .opencode/plugins/",
-               how: "Hooks are functions a plugin returns. Throwing in tool.execute.before blocks a call, and the hook can rewrite its arguments. It does not read any other harness's hook file.",
-               url: "https://github.com/sst/opencode/blob/dev/packages/web/src/content/docs/plugins.mdx" } },
+               how: "V1 plugins return hooks keyed by name, such as tool.execute.before. V2 plugins register hooks in setup, such as ctx.tool.hook(\"execute.before\", callback). Both APIs can block a call or change its input. Each version requires its own implementation.",
+               url: "https://opencode.ai/docs/build/plugins/migrate-v1/" } },
     instr: ["AGENTS.md", "CLAUDE.md", "~/.config/opencode/AGENTS.md"],
     skills: [".opencode/skills/", "~/.config/opencode/skills/", ".claude/skills/", ".agents/skills/"],
     foreign: [".claude/skills/", "~/.claude/skills/", ".agents/skills/", "~/.agents/skills/"],
     mcp: "opencode.json / opencode.jsonc (mcp key)",
-    hookFiles: [".opencode/plugins/", "~/.config/opencode/plugins/", "opencode.json (plugin: npm packages)"],
+    hookFiles: [".opencode/plugins/", "~/.config/opencode/plugins/", "opencode.json (V1: plugin; V2: plugins)"],
     stranded: "opencode.json provider, agent, permission and plugin blocks",
     note: "Falls back to CLAUDE.md when no AGENTS.md is present, and labels its skill roots by origin — \"Project Claude-compatible\", \"Global agent-compatible\". The Claude-directory reading can be switched off with OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1.",
     url: "https://opencode.ai/docs/rules/",
@@ -2809,78 +2820,60 @@ var ADES = [
     id: "orca", name: "Orca", kind: "Desktop + mobile",
     maker: "Stably AI (YC)",
     remoteKind: "rapp", stage: "established",
-    ui: "both", uiq: "terminal by default · Chat UI is experimental (Claude, Codex, Grok, OMP), toggled per tab",
-    drive: "anycli", agents: "Claude Code · Codex · Cursor · Gemini · Copilot · OpenCode · Grok · Pi",
+    ui: "both", uiq: "structured chat for supported agents · terminal for any CLI agent",
+    drive: "anycli", agents: "Claude Code · Codex · Cursor · Gemini CLI · Antigravity · Copilot · OpenCode · Grok Build · Pi · Muse Code",
     platforms: "macOS · Windows · Linux · iOS / Android", os: { mac: 1, win: 1, linux: 1, phone: 1 },
     iso: "Worktree per agent", isoq: "SSH remote worktrees · port forwarding",
     review: "Inline diff comments batched back to the agent · in-app PR review · CI · compare parallel runs, merge the winner",
     pay: "adefree", price: "your own agent subscriptions",
     license: "MIT",
-    remote: "iOS and Android companion (beta) with notifications · headless Linux server mode",
-    extras: "Design mode (a Chromium window per worktree) · GPU-rendered terminals · Orca CLI · GitHub, GitLab, Bitbucket, Linear, Jira and more",
-    maturity: "Repo since Mar 2026 · v1.4.218 on 30 Sep 2026 · ~83k GitHub stars",
-    note: "Every agent gets its own worktree and terminal, you annotate the diff inline and send the comments back as a batch, then review and approve the PR without leaving the app. It wraps the agents' own CLIs, so anything that runs in a terminal works.",
-    url: "https://www.onorca.dev/",
+    remote: "iOS and Android companion apps · headless Linux server mode",
+    extras: "Per-worktree Chromium and design mode · GPU-rendered terminals · Orca CLI · bots with Slack, Linear and GitHub connectors",
+    maturity: "Repo since Mar 2026 · v1.4.282 on 29 Nov 2026 · ~145k GitHub stars",
+    note: "Orca runs agents in worktrees, with terminal sessions and structured chat for supported agents. Send inline diff annotations back to an agent, then review and approve the PR in the app.",
+    url: "https://orca.dev/",
     repo: "https://github.com/stablyai/orca",
     status: "verified"
   },
   {
     id: "t3", name: "T3 Code", kind: "Desktop + web + mobile",
     maker: "T3 Tools Inc. (Theo, Julius)",
-    remoteKind: "rapp", stage: "early",
+    remoteKind: "rapp", stage: "maturing",
     ui: "native", uiq: "one adapter per provider, e.g. the Claude Agent SDK",
-    drive: "adapter", agents: "Codex · Claude Code · Cursor · Grok Build · OpenCode · Antigravity",
+    drive: "adapter", agents: "Codex · Claude Code · Cursor · Grok Build · OpenCode · Antigravity · Kiro · Pi · Muse Code · fx · any ACP agent",
     platforms: "macOS · Windows · Linux · web · iOS / Android", os: { mac: 1, win: 1, linux: 1, phone: 1 },
     iso: "Optional worktree per thread", isoq: "worktrees via a t3.json setup script",
     review: "Inline diff · diff comments sent to the agent as context · one button to commit, push and open a PR · generated PR text · draft and stacked PRs",
-    pay: "adefree", price: "bring your own subscription",
+    pay: "adefree", price: "bring your own subscription · paid T3 Chat plans raise the optional T3 Connect host limit",
     license: "MIT",
-    remote: "Remote-ready: the server runs anywhere, reach it over LAN, Tailscale or the T3 Connect relay · web and mobile clients",
+    remote: "Connect over LAN, Tailscale or T3 Connect · T3 Connect is free for up to three host machines · web and mobile clients",
     extras: "MCP tools for agents (device, preview, PRs) · iOS Simulator / Android Emulator panel · self-host with npx t3",
-    maturity: "Repo since Feb 2026 · v0.0.44 on 29 Sep 2026 · ~24k stars · README: \"very very early\"",
-    note: "A Node server with one adapter per provider, and thin clients on top — which is why the same session follows you from desktop to browser to phone. It pitches itself as the open, bring-your-own-subscription answer to the Codex app, Conductor, Claude Desktop and Cursor Glass.",
+    maturity: "Repo since Feb 2026 · v0.1.13 on 26 Nov 2026 · ~84k GitHub stars",
+    note: "A Node server with one adapter per provider lets you bring your own agent subscription and access the same session from desktop, browser or phone.",
     url: "https://t3.codes/",
     repo: "https://github.com/pingdotgg/t3code",
+    priceUrl: "https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md",
     status: "verified"
   },
   {
-    id: "superset", name: "Superset", kind: "Desktop + mobile",
-    maker: "Superset Inc.",
+    id: "superset", name: "Paradev", kind: "Desktop + mobile",
+    maker: "Paradev",
     remoteKind: "rapp", remoteGate: "Pro", stage: "established",
-    ui: "tui", uiq: "chat panes for Claude Code and Codex are behind feature flags · Superset Chat is its own agent",
+    ui: "both", uiq: "toggle between CLI and chat for Claude Code, Codex, OpenCode and Pi",
     drive: "anycli", agents: "Claude Code · Codex · OpenCode · Cursor Agent · Gemini CLI · Copilot · Devin · Grok · Kimi Code · any CLI",
-    platforms: "macOS · Linux (experimental) · iOS on Pro · no Windows yet", os: { mac: 1, linux: 1, phone: 1 },
-    iso: "Worktree per workspace", isoq: "no process sandbox · other machines as remote hosts via Superset Relay",
+    platforms: "macOS · Linux (experimental) · iOS / Android on Pro", os: { mac: 1, linux: 1, phone: 1 },
+    iso: "Worktree per workspace", isoq: "local worktrees do not sandbox processes · cloud workspaces run in a sandbox",
     review: "Diff viewer with comments and in-place edits · PR feedback to an agent, optionally posted to GitHub · create, review and merge PRs",
-    pay: "freemium", price: "Free solo + local · Pro $20/user/mo ($15 yearly)",
-    license: "ELv2 (source-available)",
-    remote: "Remote hosts, mobile app and automations are Pro features",
+    pay: "freemium", price: "Free local workspaces · Pro $20/user/mo ($16 billed annually) · Team $60/user/mo ($54 billed annually) · Ultra $200/user/mo · Enterprise custom",
+    license: "MIT",
+    remote: "Pro adds remote hosts, mobile access and automations · Team adds cloud workspaces",
     extras: "Setup and teardown scripts · automatic port detection per workspace · CLI, TypeScript SDK and MCP server · Linear and Slack on Pro",
-    maturity: "Repo since Oct 2025 · desktop v1.33.0 on 30 Sep 2026 · ~15k stars",
-    note: "Workspace-first rather than agent-first: each workspace is a worktree with its own setup and teardown scripts and automatically detected ports. Local-first: repos, worktrees and agent sessions stay on your machine by default, and cloud sync covers account and organization metadata only. Source-available under the Elastic License, not OSI open source.",
-    url: "https://superset.sh/",
-    repo: "https://github.com/superset-sh/superset",
-    priceUrl: "https://superset.sh/pricing",
+    maturity: "Repo since Oct 2025 · desktop v2.0.12 on 25 Nov 2026 · ~17k GitHub stars",
+    note: "Paradev, formerly Superset, gives each workspace a Git worktree with its own lifecycle scripts and port detection. Local workspaces keep code and agent sessions on the host machine. Remote hosts and cloud workspaces let sessions continue after you close your laptop.",
+    url: "https://paradev.com/",
+    repo: "https://github.com/ParadevAI/Paradev",
+    priceUrl: "https://paradev.com/pricing",
     status: "verified"
-  },
-  {
-    id: "conductor", name: "Conductor", kind: "Desktop + iOS",
-    maker: "Melty Labs, Inc.",
-    remoteKind: "rapp", remoteGate: "Pro and up", stage: "maturing",
-    ui: "native", uiq: "agents run as chats · connection method not documented",
-    drive: "adapter", agents: "Claude Code · Codex · OpenCode (bundled, or your own install) · Cursor (via Cursor's API, key required)",
-    platforms: "macOS · iOS companion on Pro · no Windows or Linux yet", os: { mac: 1, phone: 1 },
-    iso: "Worktree + branch per workspace", isoq: "local: unsandboxed, your user permissions · cloud: Linux sandbox on Vercel",
-    review: "Diff → open PR → merge → archive the workspace",
-    pay: "freemium", price: "Free · Pro $50/mo · Teams $60/user/mo (invite-only) · Enterprise custom",
-    license: "Closed source",
-    remote: "Conductor Cloud on Pro and up: Vercel sandboxes that keep running after you close the app · Conductor API · iOS app",
-    extras: "Claude subscription, CLI login or API key · Sign in with ChatGPT · Bedrock, OpenRouter, Vercel AI Gateway and GLM via env vars · multiplayer shared workspaces",
-    maturity: "v0.89.5 (29 Sep 2026) · seed-funded small team · claims 100k+ users",
-    note: "A Mac app that gives each agent a city-named worktree and opens a PR when it's done. It bundles Claude Code, Codex and OpenCode (or points at your own installs), and Cursor sessions run through Cursor's API with a key rather than a local CLI. Cloud workspaces store chats on Conductor's servers; local ones don't.",
-    url: "https://www.conductor.build/docs",
-    priceUrl: "https://www.conductor.build/pricing",
-    status: "partial", caveat: "Conductor's own pages disagree: the cloud FAQ calls the mobile app coming soon while the homepage links a live App Store listing, and the main FAQ still says it doesn't charge despite paid tiers."
   },
   {
     id: "emdash", name: "Emdash", kind: "Desktop",
