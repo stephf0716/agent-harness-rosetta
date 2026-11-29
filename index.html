@@ -14,7 +14,7 @@
   PERMISSIONS, INFRA, CAPS, CAPVIA, FREE, LOCK, MCPKIND, REACH, ADES, ADE_DRIVE,
   ADE_PAY, ADE_REMOTE, ADE_STAGE, ADE_UI, ADE_OS, TEAMMATES, TEAMMATE_GROUP,
   TEAMMATE_HOST, TEAMMATE_BOTS, TEAMMATE_APPROVAL, TEAMMATE_HOSTPICK,
-  TEAMMATE_SCOPE and CHANGES constants, and
+  TEAMMATE_SCOPE, TEAMMATE_PHONE and CHANGES constants, and
   the prose rendered from them. Reuse needs attribution and an indication of
   changes.
 
@@ -285,6 +285,7 @@
   /* AI teammates: the approval default is the badge that spends colour, red
      for bots that act without asking; hosts are outlined tags like .uitag */
   .m-full{--mc:var(--m-restr)} .m-depends{--mc:var(--m-key)} .m-asks{--mc:var(--m-oauth)} .m-unknown{--mc:var(--m-native)}
+  .m-phoneapp{--mc:var(--m-local)} .m-phonebeta{--mc:var(--m-key)} .m-phoneweb,.m-phonenone{--mc:var(--m-native)}
   .m-ownbox{--mc:var(--m-local)} .m-perbot{--mc:var(--m-oauth)} .m-allbots{--mc:var(--m-restr)}
   .h-vendor{--sc:var(--m-native)} .h-theirs{--sc:var(--m-oauth)} .h-yours{--sc:var(--m-local)}
   .hosttag{display:inline-block;margin:0 4px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);border:1px solid var(--sc);border-radius:2px;padding:1px 5px;white-space:nowrap}
@@ -3007,6 +3008,8 @@ var ADES = [
 //   allbots = every bot gets the same access; no per-bot limits
 // `scopeq` says what can be limited, the default, and whether a sandbox or
 // only the bot's instructions enforce it.
+// `phone` is the best way to reach your bots from a phone: a native app in
+// the stores, a beta or invite-only app, a mobile web page, or none.
 // `privacy` reads: where data lives · training · telemetry, short enough for
 // the table; `privacyq` carries the detail the panel adds under it.
 // `alsoIn` names another tab that covers the same product.
@@ -3038,6 +3041,12 @@ var TEAMMATE_SCOPE = {
   perbot:  { label: "Limits per bot" },
   allbots: { label: "Shared by all bots" }
 };
+var TEAMMATE_PHONE = {
+  app:  { label: "Phone app" },
+  beta: { label: "Beta or invite" },
+  web:  { label: "Mobile web" },
+  none: { label: "No phone app" }
+};
 var TEAMMATE_HOSTPICK = [
   { id: "all",   label: "Any" },
   { id: "cloud", label: "Their cloud" },
@@ -3063,7 +3072,9 @@ var TEAMMATES = [
     repo: "https://github.com/nightly-labs/openbot",
     status: "verified",
     scope: "perbot",
-    scopeq: "own workspace folder on a shared machine · Permissions per agent: Workspace only, Ask first or Full access · Workspace only limits writes to its workspace, the shared folder and folders you add, using the agent's OS sandbox; reads, network and browser stay open · per-agent MCP servers, Computer Use switch, browser profile and keys · new agents start at Full access"
+    scopeq: "own workspace folder on a shared machine · Permissions per agent: Workspace only, Ask first or Full access · Workspace only limits writes to its workspace, the shared folder and folders you add, using the agent's OS sandbox; reads, network and browser stay open · per-agent MCP servers, Computer Use switch, browser profile and keys · new agents start at Full access",
+    phone: "app",
+    phoneq: "iPhone and Android apps that connect to your computer or server · web client · Chrome extension"
   },
   {
     id: "mausbot", name: "MausBot", kind: "mausbot.com", maker: "Milind Soni (OpenMausBot)",
@@ -3085,7 +3096,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off.",
     scope: "perbot",
-    scopeq: "approval level per bot and per thread · per-bot app grants, secrets and MCP servers · own folder, not a sandbox: every bot's shell runs as the same OS user · optional container desktop per bot; the Local VM is shared by default · new bots start with every app tool"
+    scopeq: "approval level per bot and per thread · per-bot app grants, secrets and MCP servers · own folder, not a sandbox: every bot's shell runs as the same OS user · optional container desktop per bot; the Local VM is shared by default · new bots start with every app tool",
+    phone: "beta",
+    phoneq: "Android and iOS companion apps by invite from its Discord, not in public stores · the phone is a remote for bots on your computer"
   },
   {
     id: "rakazo", name: "Rakazo", kind: "rakazo.com", maker: "Elie Steinbock",
@@ -3107,7 +3120,9 @@ var TEAMMATES = [
     status: "verified",
     approvalq: "starts in Auto, which asks before changing, paying for or sending anything until an approval model is set · payments, saved logins and bot-instruction changes always ask · Never ask is opt-in",
     scope: "perbot",
-    scopeq: "a shared Team computer by default, or a Private computer per bot · per bot: turn tools off, add MCP servers, choose Vault items · approvals are set per account or space, not per bot · the computer's container is the boundary"
+    scopeq: "a shared Team computer by default, or a Private computer per bot · per bot: turn tools off, add MCP servers, choose Vault items · approvals are set per account or space, not per bot · the computer's container is the boundary",
+    phone: "app",
+    phoneq: "iOS and Android apps · web, macOS, Windows and Linux too"
   },
   {
     id: "rerun", name: "Rerun", kind: "rerun.build", maker: "Rerun (Luxembourg)",
@@ -3129,7 +3144,9 @@ var TEAMMATES = [
     status: "verified",
     approvalq: "commands on its own cloud computer run without asking, behind a denylist · asking before send, pay or delete is a prompt instruction, not enforced in code · linked computers ask, then remember",
     scope: "perbot",
-    scopeq: "per-coworker switches for files, shell, web, browser and self-improvement · Vault secrets lent per coworker · all coworkers share one cloud machine and system user, and a command sees the whole machine · no per-coworker approval mode · everything on by default"
+    scopeq: "per-coworker switches for files, shell, web, browser and self-improvement · Vault secrets lent per coworker · all coworkers share one cloud machine and system user, and a command sees the whole machine · no per-coworker approval mode · everything on by default",
+    phone: "app",
+    phoneq: "iPhone, iPad and Android apps with the board, chats and approvals · desktop apps for macOS, Windows and Linux"
   },
   {
     id: "brigade", name: "Brigade", kind: "brigade.lol", maker: "Brigade",
@@ -3151,7 +3168,9 @@ var TEAMMATES = [
     status: "verified",
     approvalq: "commands, files and its browser run without asking on its computer · app writes allowed by default · outside email and PR merges wait for you",
     scope: "perbot",
-    scopeq: "per teammate: library folders, each app account (none, read or read-write), each secret and daily caps · on Brigade Cloud each teammate is its own Linux user with a private home, on one shared machine · on your own computer it runs as you · shell, files and browser can't be limited per teammate"
+    scopeq: "per teammate: library folders, each app account (none, read or read-write), each secret and daily caps · on Brigade Cloud each teammate is its own Linux user with a private home, on one shared machine · on your own computer it runs as you · shell, files and browser can't be limited per teammate",
+    phone: "web",
+    phoneq: "phone web app for the dashboard · no native app"
   },
   {
     id: "munder", name: "Munder Difflin", kind: "munderdiffl.in", maker: "HarnessMD (Chaitanya Giri)",
@@ -3173,7 +3192,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "Its privacy policy, TELEMETRY.md and source code disagree on whether usage data can be turned off; the privacy policy, the newest of the three, says it can't. Permission defaults come from the source code and first-run screen.",
     scope: "perbot",
-    scopeq: "own agent folder, with an optional git worktree per agent (off by default) · MCP servers per agent; integrations and secrets shared by all · auto mode per agent by editing its launch command · Claude agents' writes sandboxed to their folders; Codex keeps its sandbox; other CLIs unsandboxed"
+    scopeq: "own agent folder, with an optional git worktree per agent (off by default) · MCP servers per agent; integrations and secrets shared by all · auto mode per agent by editing its launch command · Claude agents' writes sandboxed to their folders; Codex keeps its sandbox; other CLIs unsandboxed",
+    phone: "none",
+    phoneq: "no phone app yet · send work from your phone through Slack"
   },
   {
     id: "orca", name: "Orca Bots", kind: "orca.dev · beta", maker: "Stably AI (YC)",
@@ -3195,7 +3216,9 @@ var TEAMMATES = [
     alsoIn: "ades",
     status: "verified",
     scope: "perbot",
-    scopeq: "permission mode per bot: Ask, Accept edits, Approve for me or Full access · per bot: Google accounts, its own MCP servers, connectors, skills and who can ask · own folder, with code work in its own worktree · all bots run as you, with no sandbox beyond the agent's own"
+    scopeq: "permission mode per bot: Ask, Accept edits, Approve for me or Full access · per bot: Google accounts, its own MCP servers, connectors, skills and who can ask · own folder, with code work in its own worktree · all bots run as you, with no sandbox beyond the agent's own",
+    phone: "app",
+    phoneq: "Orca iOS and Android apps, which also work as a chat channel to bots"
   },
   {
     id: "osaurus", name: "Osaurus", kind: "osaurus.ai", maker: "Osaurus (open source)",
@@ -3218,7 +3241,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "The README says analytics and crash reports are on by default, while the privacy policy describes diagnostics as opt-in.",
     scope: "perbot",
-    scopeq: "per agent: tools, MCP servers, skills, working folder, network and secrets · its own Linux container on macOS 26, Seatbelt on older systems · a Trusted Folder's shell runs on the Mac, and /workspace/shared and global secrets reach every agent"
+    scopeq: "per agent: tools, MCP servers, skills, working folder, network and secrets · its own Linux container on macOS 26, Seatbelt on older systems · a Trusted Folder's shell runs on the Mac, and /workspace/shared and global secrets reach every agent",
+    phone: "beta",
+    phoneq: "iPhone and iPad companion in TestFlight beta, relaying to your machine"
   },
   {
     id: "grokbot", name: "Grok Bot", kind: "x.ai/bot", maker: "xAI",
@@ -3239,7 +3264,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "The default Privacy Mode for individual accounts isn't published; Enterprise teams default to on.",
     scope: "allbots",
-    scopeq: "all your Bots share one cloud computer: files, browser sign-ins and command-line credentials · apps, MCP servers and Vault items are account-wide · approval rules apply to the whole account · Team Bots get their own apps, secrets and computer"
+    scopeq: "all your Bots share one cloud computer: files, browser sign-ins and command-line credentials · apps, MCP servers and Vault items are account-wide · approval rules apply to the whole account · Team Bots get their own apps, secrets and computer",
+    phone: "app",
+    phoneq: "iPhone, iPad and Android apps · desktop apps for macOS, Windows and Linux"
   },
   {
     id: "duet", name: "Claude Duet", kind: "claude.com · research preview", maker: "Anthropic",
@@ -3260,7 +3287,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "Anthropic's Academy tutorial says scheduled tasks won't always ask first, while the safety article says routines keep the same safeguards.",
     scope: "ownbox",
-    scopeq: "its own cloud computer, with the browser in a separate VM · turn off a connector's tools; connectors are shared with your Claude account · no access to files on your computer · a checker outside the model reviews each action"
+    scopeq: "its own cloud computer, with the browser in a separate VM · turn off a connector's tools; connectors are shared with your Claude account · no access to files on your computer · a checker outside the model reviews each action",
+    phone: "app",
+    phoneq: "its own iOS and Android app · claude.ai on the web"
   },
   {
     id: "dots", name: "dots", kind: "ChatGPT", maker: "OpenAI",
@@ -3281,7 +3310,9 @@ var TEAMMATES = [
     status: "partial",
     caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price couldn't be read: the pages sit behind a bot check.",
     scope: "ownbox",
-    scopeq: "each dot has its own cloud computer · access to your own computer is optional and starts off · plugin permissions are shared with ChatGPT and Codex · Custom Rules allow, ask or block"
+    scopeq: "each dot has its own cloud computer · access to your own computer is optional and starts off · plugin permissions are shared with ChatGPT and Codex · Custom Rules allow, ask or block",
+    phone: "app",
+    phoneq: "ChatGPT iOS and Android apps · not on mobile web"
   },
   {
     id: "muse", name: "Muse", kind: "muse.ai", maker: "Meta",
@@ -3301,7 +3332,9 @@ var TEAMMATES = [
     privacyUrl: "https://muse.ai/privacy",
     status: "verified",
     scope: "ownbox",
-    scopeq: "its own isolated cloud computer · permissions per connector, including read-only · one-time, task, session, time-bound or permanent grants · Sentinel, which the agent can't override, approves everything that goes out"
+    scopeq: "its own isolated cloud computer · permissions per connector, including read-only · one-time, task, session, time-bound or permanent grants · Sentinel, which the agent can't override, approves everything that goes out",
+    phone: "app",
+    phoneq: "iOS and Android apps · WhatsApp · web and desktop"
   }
 ];
 
@@ -4168,7 +4201,7 @@ function tmHostTags(r){
 // counts live inside the function: the init IIFE renders this tab before any
 // top-level assignment down here has run.
 function tmBrief(r, key){
-  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, privacy: 3, chat: 3 }[key];
+  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, privacy: 3, phoneq: 1 }[key];
   return cellMeta(r[key].split(' \u00b7 ').slice(0, keep).join(' \u00b7 '));
 }
 function tmRow(r){
@@ -4183,7 +4216,7 @@ function tmRow(r){
     '<td>' + badge(r.approval, TEAMMATE_APPROVAL[r.approval].label) + '<span class="loc">' + tmBrief(r, 'approvalq') + '</span></td>' +
     '<td>' + badge(r.scope, TEAMMATE_SCOPE[r.scope].label) + '<span class="loc">' + tmBrief(r, 'scopeq') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'privacy') + '</span></td>' +
-    '<td><span class="loc">' + tmBrief(r, 'chat') + '</span></td></tr>';
+    '<td>' + badge('phone' + r.phone, TEAMMATE_PHONE[r.phone].label) + '<span class="loc">' + tmBrief(r, 'phoneq') + '</span></td></tr>';
 }
 function renderTeammates(){
   var btns = document.getElementById('tmHostBtns');
@@ -4196,7 +4229,7 @@ function renderTeammates(){
   var rows = tmRows();
   var cols = 8;
   var html = '<table><caption class="sr-only">AI teammates: each row is an app that keeps named agents working while you are away, grouped by whose agent does the work</caption><thead><tr><th class="pm-tool-h">App</th>' +
-    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Per-bot access', 'Privacy', 'Chat apps'].map(function(l){
+    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Per-bot access', 'Privacy', 'Phone app'].map(function(l){
       return '<th><span class="chd">' + esc(l) + '</span></th>';
     }).join('') + '</tr></thead><tbody>';
   Object.keys(TEAMMATE_GROUP).forEach(function(g){
@@ -4223,6 +4256,7 @@ function renderTeammates(){
       ['Per-bot access', badge(sel.scope, TEAMMATE_SCOPE[sel.scope].label, true) + '<span class="loc">' + cellMeta(sel.scopeq) + '</span>', true],
       ['Privacy', esc(sel.privacy) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
       ['Portability', esc(sel.portability)],
+      ['Phone app', badge('phone' + sel.phone, TEAMMATE_PHONE[sel.phone].label, true) + '<span class="loc">' + cellMeta(sel.phoneq) + '</span>'],
       ['Chat apps', esc(sel.chat)],
       ['License', esc(sel.license)],
       ['Maturity', esc(sel.maturity)]
