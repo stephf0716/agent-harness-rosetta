@@ -13,8 +13,8 @@
   BUILD, TABS, HARNESSES, LAYERS, CREDENTIALS, TOOLS, MECH, CLOSED, PORTABILITY,
   PERMISSIONS, INFRA, CAPS, CAPVIA, FREE, LOCK, MCPKIND, REACH, ADES, ADE_DRIVE,
   ADE_PAY, ADE_REMOTE, ADE_STAGE, ADE_UI, ADE_OS, TEAMMATES, TEAMMATE_GROUP,
-  TEAMMATE_HOST, TEAMMATE_BOTS, TEAMMATE_APPROVAL, TEAMMATE_HOSTPICK and
-  CHANGES constants, and
+  TEAMMATE_HOST, TEAMMATE_BOTS, TEAMMATE_APPROVAL, TEAMMATE_HOSTPICK,
+  TEAMMATE_SCOPE and CHANGES constants, and
   the prose rendered from them. Reuse needs attribution and an indication of
   changes.
 
@@ -285,6 +285,7 @@
   /* AI teammates: the approval default is the badge that spends colour, red
      for bots that act without asking; hosts are outlined tags like .uitag */
   .m-full{--mc:var(--m-restr)} .m-depends{--mc:var(--m-key)} .m-asks{--mc:var(--m-oauth)} .m-unknown{--mc:var(--m-native)}
+  .m-ownbox{--mc:var(--m-local)} .m-perbot{--mc:var(--m-oauth)} .m-allbots{--mc:var(--m-restr)}
   .h-vendor{--sc:var(--m-native)} .h-theirs{--sc:var(--m-oauth)} .h-yours{--sc:var(--m-local)}
   .hosttag{display:inline-block;margin:0 4px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);border:1px solid var(--sc);border-radius:2px;padding:1px 5px;white-space:nowrap}
   .pm-shell td .tm-bots{display:block;font-size:12.5px;color:var(--text)}
@@ -987,7 +988,7 @@ var PROVENANCE = {
 // What's new, newest first. Reader-facing changes only — not copy edits or
 // tooling. `tabs` lists the tabs an entry touched; each renders as a link.
 var CHANGES = [
-  { date: "2026-11-29", tabs: ["teammates", "ades"], text: "New Bots tab: eleven AI teammate apps that keep named agents working while you're away, from OpenBot and MausBot to Grok Bot, Claude Duet, dots and Muse, compared on who hosts them, what they ask before acting, privacy and what you can take with you. Orca's new Bots appear in both tabs." },
+  { date: "2026-11-29", tabs: ["teammates", "ades"], text: "New Bots tab: twelve AI teammate apps that keep named agents working while you're away, from OpenBot, MausBot and Osaurus to Grok Bot, Claude Duet, dots and Muse, compared on who hosts them, what they ask before acting, how far each bot's access can be limited, and privacy. Orca's new Bots also appear in the ADE tab, and Osaurus in the harness tabs." },
   { date: "2026-11-29", tabs: ["ades", "providers"], text: "Conductor leaves the comparisons after joining Meta. Superset is now Paradev, with updated pricing and chat support, and Orca moves to orca.dev." },
   { date: "2026-11-29", tabs: ["providers"], text: "Gemini CLI sign-in now specifies Code Assist Standard and Enterprise. Individual accounts moved to Antigravity CLI." },
   { date: "2026-11-29", tabs: ["portability"], text: "OpenCode's Hooks cell now covers both the V1 and V2 plugin APIs." },
@@ -2999,6 +3000,13 @@ var ADES = [
 //   depends = asks, but coverage depends on the agent or tool underneath
 //   asks    = asks before risky actions (send, pay, delete), with rules
 //   unknown = not checked yet
+// `scope` is how far one bot's access can be set apart from another's:
+//   ownbox  = the agent gets its own isolated computer or VM
+//   perbot  = bots share a machine, but each one's files, apps, secrets or
+//             approval mode can be limited separately
+//   allbots = every bot gets the same access; no per-bot limits
+// `scopeq` says what can be limited, the default, and whether a sandbox or
+// only the bot's instructions enforce it.
 // `privacy` reads: where data lives · training · telemetry, short enough for
 // the table; `privacyq` carries the detail the panel adds under it.
 // `alsoIn` names another tab that covers the same product.
@@ -3025,6 +3033,11 @@ var TEAMMATE_APPROVAL = {
   asks:    { label: "Asks for risky actions" },
   unknown: { label: "Not checked" }
 };
+var TEAMMATE_SCOPE = {
+  ownbox:  { label: "Own computer" },
+  perbot:  { label: "Limits per bot" },
+  allbots: { label: "Shared by all bots" }
+};
 var TEAMMATE_HOSTPICK = [
   { id: "all",   label: "Any" },
   { id: "cloud", label: "Their cloud" },
@@ -3037,7 +3050,7 @@ var TEAMMATES = [
     hostq: "hosted server €30, €50 or €100 a month, or €24, €40 or €80 billed yearly · your Linux server or Docker · free on your own computer for personal use",
     bots: "many", botsq: "roles, messaging, handoffs and shared files · people and bots in shared channels",
     models: "Claude, ChatGPT (via Codex) and Gemini plans · Grok, Cursor, OpenCode and other agents · ACP agents · OpenAI-compatible endpoints · Ollama and LM Studio",
-    approval: "full", approvalq: "agents run with danger-full-access and approvalPolicy never after first-launch consent · approval steps available inside workflows",
+    approval: "full", approvalq: "new agents start at Full access with auto-approve · each agent can be set to Workspace only, Ask first or Full access · approval steps available inside workflows",
     privacy: "your computer or their EU server · own training not stated · account analytics on by default only in the US, MX, AU, NZ and JP",
     privacyq: "anonymous install-ID events and error reports are sent even with analytics off · mobile analytics on by default · Google user data never used for training · your model provider's terms apply to prompts",
     portability: "local ZIP export of agent profiles, conversations, queues and attachments, without credentials · imports Grok Bot agents and Hermes profiles, with instructions, skills, routines and memories",
@@ -3048,7 +3061,9 @@ var TEAMMATES = [
     url: "https://openbot.run/",
     privacyUrl: "https://github.com/nightly-labs/openbot/blob/main/PRIVACY.md",
     repo: "https://github.com/nightly-labs/openbot",
-    status: "verified"
+    status: "verified",
+    scope: "perbot",
+    scopeq: "own workspace folder on a shared machine · Permissions per agent: Workspace only, Ask first or Full access · Workspace only limits writes to its workspace, the shared folder and folders you add, using the agent's OS sandbox; reads, network and browser stay open · per-agent MCP servers, Computer Use switch, browser profile and keys · new agents start at Full access"
   },
   {
     id: "mausbot", name: "MausBot", kind: "mausbot.com", maker: "Milind Soni (OpenMausBot)",
@@ -3056,7 +3071,7 @@ var TEAMMATES = [
     hostq: "Cloud computer from Boat at $15–99/mo · Business self-hosted $299/mo or your own VPS · free on your own computer",
     bots: "many", botsq: "bots run in parallel, each in its own channel · Team plan shares bots, with private chats",
     models: "Claude, Codex and Grok CLI sign-ins · Cursor, Copilot, Kiro, Devin, OpenCode and ~10 more agents · OpenRouter, DeepSeek or any OpenAI- or Anthropic-compatible API",
-    approval: "depends", approvalq: "shell commands and file edits show Allow / Deny cards · the FAQ says coverage depends on the engine and tool",
+    approval: "full", approvalq: "new bots start at Full access · per-bot and per-thread levels: Ask, Auto-accept edits, Approve for me or Full access · prompts come from each engine's own permission system",
     privacy: "your computer or their cloud · training not stated · analytics on by default, opt-out",
     privacyq: "PostHog product analytics, off in Settings → General → Usage analytics · the privacy policy still says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
     portability: "encrypted .ombbackup file, without saved sign-ins · imports Grok Bot bots, each writing its own JSON export; routines arrive paused · skills and MCP servers from Claude Code, Codex, Cursor, Gemini, Hermes and OpenClaw · data folder at ~/.openmausbot",
@@ -3068,7 +3083,9 @@ var TEAMMATES = [
     privacyUrl: "https://mausbot.com/privacy",
     repo: "https://github.com/milind-soni/OpenMausBot",
     status: "partial",
-    caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off."
+    caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off.",
+    scope: "perbot",
+    scopeq: "approval level per bot and per thread · per-bot app grants, secrets and MCP servers · own folder, not a sandbox: every bot's shell runs as the same OS user · optional container desktop per bot; the Local VM is shared by default · new bots start with every app tool"
   },
   {
     id: "rakazo", name: "Rakazo", kind: "rakazo.com", maker: "Elie Steinbock",
@@ -3088,7 +3105,9 @@ var TEAMMATES = [
     privacyUrl: "https://rakazo.com/privacy",
     repo: "https://github.com/elie222/rakazo",
     status: "verified",
-    approvalq: "starts in Auto, which asks before changing, paying for or sending anything until an approval model is set · payments, saved logins and bot-instruction changes always ask · Never ask is opt-in"
+    approvalq: "starts in Auto, which asks before changing, paying for or sending anything until an approval model is set · payments, saved logins and bot-instruction changes always ask · Never ask is opt-in",
+    scope: "perbot",
+    scopeq: "a shared Team computer by default, or a Private computer per bot · per bot: turn tools off, add MCP servers, choose Vault items · approvals are set per account or space, not per bot · the computer's container is the boundary"
   },
   {
     id: "rerun", name: "Rerun", kind: "rerun.build", maker: "Rerun (Luxembourg)",
@@ -3108,7 +3127,9 @@ var TEAMMATES = [
     privacyUrl: "https://rerun.build/privacy",
     repo: "https://github.com/rerun-build/rerun",
     status: "verified",
-    approvalq: "commands on its own cloud computer run without asking, behind a denylist · asking before send, pay or delete is a prompt instruction, not enforced in code · linked computers ask, then remember"
+    approvalq: "commands on its own cloud computer run without asking, behind a denylist · asking before send, pay or delete is a prompt instruction, not enforced in code · linked computers ask, then remember",
+    scope: "perbot",
+    scopeq: "per-coworker switches for files, shell, web, browser and self-improvement · Vault secrets lent per coworker · all coworkers share one cloud machine and system user, and a command sees the whole machine · no per-coworker approval mode · everything on by default"
   },
   {
     id: "brigade", name: "Brigade", kind: "brigade.lol", maker: "Brigade",
@@ -3128,7 +3149,9 @@ var TEAMMATES = [
     privacyUrl: "https://www.brigade.lol/privacy",
     repo: "https://github.com/gmpetrov/brigade",
     status: "verified",
-    approvalq: "commands, files and its browser run without asking on its computer · app writes allowed by default · outside email and PR merges wait for you"
+    approvalq: "commands, files and its browser run without asking on its computer · app writes allowed by default · outside email and PR merges wait for you",
+    scope: "perbot",
+    scopeq: "per teammate: library folders, each app account (none, read or read-write), each secret and daily caps · on Brigade Cloud each teammate is its own Linux user with a private home, on one shared machine · on your own computer it runs as you · shell, files and browser can't be limited per teammate"
   },
   {
     id: "munder", name: "Munder Difflin", kind: "munderdiffl.in", maker: "HarnessMD (Chaitanya Giri)",
@@ -3148,7 +3171,9 @@ var TEAMMATES = [
     privacyUrl: "https://harnessmd.com/privacy",
     repo: "https://github.com/HarnessMD/munder-difflin",
     status: "partial",
-    caveat: "Its privacy policy, TELEMETRY.md and source code disagree on whether usage data can be turned off; the privacy policy, the newest of the three, says it can't. Permission defaults come from the source code and first-run screen."
+    caveat: "Its privacy policy, TELEMETRY.md and source code disagree on whether usage data can be turned off; the privacy policy, the newest of the three, says it can't. Permission defaults come from the source code and first-run screen.",
+    scope: "perbot",
+    scopeq: "own agent folder, with an optional git worktree per agent (off by default) · MCP servers per agent; integrations and secrets shared by all · auto mode per agent by editing its launch command · Claude agents' writes sandboxed to their folders; Codex keeps its sandbox; other CLIs unsandboxed"
   },
   {
     id: "orca", name: "Orca Bots", kind: "orca.dev · beta", maker: "Stably AI (YC)",
@@ -3168,7 +3193,32 @@ var TEAMMATES = [
     privacyUrl: "https://orca.dev/docs/bots/security",
     repo: "https://github.com/stablyai/orca",
     alsoIn: "ades",
-    status: "verified"
+    status: "verified",
+    scope: "perbot",
+    scopeq: "permission mode per bot: Ask, Accept edits, Approve for me or Full access · per bot: Google accounts, its own MCP servers, connectors, skills and who can ask · own folder, with code work in its own worktree · all bots run as you, with no sandbox beyond the agent's own"
+  },
+  {
+    id: "osaurus", name: "Osaurus", kind: "osaurus.ai", maker: "Osaurus (open source)",
+    group: "byo", hosts: ["yours"],
+    hostq: "your own Mac or Windows PC, with the app open and the machine kept awake · no hosted or headless option · missed schedules run at the next launch",
+    bots: "many", botsq: "named agents with their own prompt, memory and identity · an Orchestrator hands work to them · share agents with teammates in Workspaces",
+    models: "local MLX, Apple Foundation and Ollama models · API keys for OpenAI, Anthropic, Gemini, xAI, OpenRouter and more · ChatGPT and xAI sign-in · Claude plans through Claude Code",
+    approval: "asks", approvalq: "shell, config changes and sends ask by default · per agent: global setting, Ask or Never Ask · Never Ask still asks before sends, deletes and computer use",
+    privacy: "your Mac · no training on chats · analytics and crash reports on by default, opt-out ⚠",
+    privacyq: "data in ~/.osaurus, with optional SQLCipher encryption · the README says analytics are on by default; the privacy policy describes diagnostics as opt-in ⚠ · Osaurus Cloud inference keeps only usage metadata",
+    portability: "agent templates as signed JSON, without secrets · full config export and plaintext backup · imports Claude plugins, Claude Code, Cursor and Gemini agent files, AGENTS.md and MCP configs",
+    chat: "Slack · Discord · Telegram · iMessage · WhatsApp · email (beta)",
+    license: "MIT (Mac app) · Windows app free, closed source · Workspaces $20/mo",
+    maturity: "1.0 on 10 Nov 2026 · 1.0.15 on 29 Nov 2026 · chat channels in beta",
+    note: "A native Mac app, now also on Windows, whose agents are persistent bots: each has a name, its own prompt and memory, tool grants and an optional Linux container. They run on schedules, folder changes, webhooks and chat messages, and an Orchestrator delegates between them. Everything runs on your own machine, so keep it awake.",
+    url: "https://osaurus.ai/",
+    privacyUrl: "https://osaurus.ai/privacy",
+    repo: "https://github.com/osaurus-ai/osaurus",
+    alsoIn: "harness",
+    status: "partial",
+    caveat: "The README says analytics and crash reports are on by default, while the privacy policy describes diagnostics as opt-in.",
+    scope: "perbot",
+    scopeq: "per agent: tools, MCP servers, skills, working folder, network and secrets · its own Linux container on macOS 26, Seatbelt on older systems · a Trusted Folder's shell runs on the Mac, and /workspace/shared and global secrets reach every agent"
   },
   {
     id: "grokbot", name: "Grok Bot", kind: "x.ai/bot", maker: "xAI",
@@ -3187,7 +3237,9 @@ var TEAMMATES = [
     url: "https://x.ai/bot",
     privacyUrl: "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
     status: "partial",
-    caveat: "The default Privacy Mode for individual accounts isn't published; Enterprise teams default to on."
+    caveat: "The default Privacy Mode for individual accounts isn't published; Enterprise teams default to on.",
+    scope: "allbots",
+    scopeq: "all your Bots share one cloud computer: files, browser sign-ins and command-line credentials · apps, MCP servers and Vault items are account-wide · approval rules apply to the whole account · Team Bots get their own apps, secrets and computer"
   },
   {
     id: "duet", name: "Claude Duet", kind: "claude.com · research preview", maker: "Anthropic",
@@ -3206,7 +3258,9 @@ var TEAMMATES = [
     url: "https://claude.com/product/claude-duet",
     privacyUrl: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
     status: "partial",
-    caveat: "Anthropic's Academy tutorial says scheduled tasks won't always ask first, while the safety article says routines keep the same safeguards."
+    caveat: "Anthropic's Academy tutorial says scheduled tasks won't always ask first, while the safety article says routines keep the same safeguards.",
+    scope: "ownbox",
+    scopeq: "its own cloud computer, with the browser in a separate VM · turn off a connector's tools; connectors are shared with your Claude account · no access to files on your computer · a checker outside the model reviews each action"
   },
   {
     id: "dots", name: "dots", kind: "ChatGPT", maker: "OpenAI",
@@ -3225,7 +3279,9 @@ var TEAMMATES = [
     url: "https://openai.com/index/introducing-dots/",
     privacyUrl: "https://help.openai.com/articles/20001529",
     status: "partial",
-    caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price couldn't be read: the pages sit behind a bot check."
+    caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price couldn't be read: the pages sit behind a bot check.",
+    scope: "ownbox",
+    scopeq: "each dot has its own cloud computer · access to your own computer is optional and starts off · plugin permissions are shared with ChatGPT and Codex · Custom Rules allow, ask or block"
   },
   {
     id: "muse", name: "Muse", kind: "muse.ai", maker: "Meta",
@@ -3243,7 +3299,9 @@ var TEAMMATES = [
     note: "Meta's personal agent on a dedicated cloud computer with a browser, files and a terminal. It keeps working on schedules and events after you close the app, and a separate Sentinel agent checks what it sends out.",
     url: "https://muse.ai/",
     privacyUrl: "https://muse.ai/privacy",
-    status: "verified"
+    status: "verified",
+    scope: "ownbox",
+    scopeq: "its own isolated cloud computer · permissions per connector, including read-only · one-time, task, session, time-bound or permanent grants · Sentinel, which the agent can't override, approves everything that goes out"
   }
 ];
 
@@ -4110,7 +4168,7 @@ function tmHostTags(r){
 // counts live inside the function: the init IIFE renders this tab before any
 // top-level assignment down here has run.
 function tmBrief(r, key){
-  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, privacy: 3, chat: 3 }[key];
+  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, privacy: 3, chat: 3 }[key];
   return cellMeta(r[key].split(' \u00b7 ').slice(0, keep).join(' \u00b7 '));
 }
 function tmRow(r){
@@ -4123,6 +4181,7 @@ function tmRow(r){
     '<td><span class="tm-bots">' + esc(TEAMMATE_BOTS[r.bots].label) + '</span><span class="loc">' + tmBrief(r, 'botsq') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'models') + '</span></td>' +
     '<td>' + badge(r.approval, TEAMMATE_APPROVAL[r.approval].label) + '<span class="loc">' + tmBrief(r, 'approvalq') + '</span></td>' +
+    '<td>' + badge(r.scope, TEAMMATE_SCOPE[r.scope].label) + '<span class="loc">' + tmBrief(r, 'scopeq') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'privacy') + '</span></td>' +
     '<td><span class="loc">' + tmBrief(r, 'chat') + '</span></td></tr>';
 }
@@ -4135,9 +4194,9 @@ function renderTeammates(){
   var host = document.getElementById('tmMatrix');
   if (!host) return;
   var rows = tmRows();
-  var cols = 7;
+  var cols = 8;
   var html = '<table><caption class="sr-only">AI teammates: each row is an app that keeps named agents working while you are away, grouped by whose agent does the work</caption><thead><tr><th class="pm-tool-h">App</th>' +
-    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Privacy', 'Chat apps'].map(function(l){
+    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Per-bot access', 'Privacy', 'Chat apps'].map(function(l){
       return '<th><span class="chd">' + esc(l) + '</span></th>';
     }).join('') + '</tr></thead><tbody>';
   Object.keys(TEAMMATE_GROUP).forEach(function(g){
@@ -4161,6 +4220,7 @@ function renderTeammates(){
       ['Bots', esc(TEAMMATE_BOTS[sel.bots].label) + '<span class="loc">' + cellMeta(sel.botsq) + '</span>'],
       ['Models', esc(sel.models)],
       ['Approval by default', badge(sel.approval, TEAMMATE_APPROVAL[sel.approval].label, true) + '<span class="loc">' + cellMeta(sel.approvalq) + '</span>'],
+      ['Per-bot access', badge(sel.scope, TEAMMATE_SCOPE[sel.scope].label, true) + '<span class="loc">' + cellMeta(sel.scopeq) + '</span>', true],
       ['Privacy', esc(sel.privacy) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
       ['Portability', esc(sel.portability)],
       ['Chat apps', esc(sel.chat)],
