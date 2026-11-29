@@ -6,7 +6,7 @@ A dependency-free, interactive reference for comparing AI developer tools.
 
 ![Agent Rosetta social preview](./social-preview.png)
 
-Use it to see how agent harnesses name and organize their extension layers, which credentials different tools accept, what configuration is portable, what actions run without approval, how much infrastructure access an agent can receive, and how the ADEs that run several agents side by side compare.
+Use it to see how agent harnesses name and organize their extension layers, which credentials different tools accept, what configuration is portable, what actions run without approval, how much infrastructure access an agent can receive, how the ADEs that run several agents side by side compare, and how the AI teammate apps that keep bots working while you're away compare.
 
 Everything still renders from a single `index.html` file—no framework or build step. The repository now also includes a minimal Node-based verification layer for deterministic tests and optional link checks.
 
@@ -18,10 +18,11 @@ Everything still renders from a single `index.html` file—no framework or build
 | **Portability** | Which instructions, skills, MCP settings, hooks, and agent definitions survive a switch between harnesses? |
 | **Permissions** | Will a harness edit files or run shell commands before asking, and what contains it? |
 | **ADEs** | Which agentic development environments run agents from more than one vendor, which agents and platforms they support, how they isolate and review work, and what they cost? |
+| **Bots** | Which AI teammate apps keep named agents working while you're away, who hosts them, which models they use, what they do before asking, how far each bot's access can be limited, how they handle privacy, and what you can take with you? |
 | **Provider matrix** | Can a tool use your API key, subscription sign-in, or a built-in provider connection? |
 | **Infrastructure** | Which hosting and database platforms provide the capabilities you need, what is free, and what their agent integrations can change or delete? |
 
-The Harness layers reference covers Claude, Codex/ChatGPT, Goose, Hermes Agent, Osaurus, Gemini CLI, Grok Build, Cursor, OpenCode, OpenClaw, GitHub Copilot, Zed, and Pi. Jan appears only in the provider matrix. The provider and infrastructure matrices cover a broader set of AI tools and infrastructure providers. The ADE tab covers nine multi-vendor ADEs, including Claude Squad, Emdash, Maestro, Nimbalyst, Orca, Paradev, Paseo, T3 Code, and Termic. Single-vendor apps and sunset projects are left out on purpose.
+The Harness layers reference covers Claude, Codex/ChatGPT, Goose, Hermes Agent, Osaurus, Gemini CLI, Grok Build, Cursor, OpenCode, OpenClaw, GitHub Copilot, Zed, and Pi. Jan appears only in the provider matrix. The provider and infrastructure matrices cover a broader set of AI tools and infrastructure providers. The ADE tab covers nine multi-vendor ADEs, including Claude Squad, Emdash, Maestro, Nimbalyst, Orca, Paradev, Paseo, T3 Code, and Termic. Single-vendor apps and sunset projects are left out on purpose. The Bots tab covers twelve AI teammate apps from any vendor: OpenBot, MausBot, Rakazo, Rerun, Brigade, Munder Difflin, Orca Bots and Osaurus, which run the agents you already have, and Grok Bot, Claude Duet, OpenAI's dots and Meta's Muse, which bring their own.
 
 ## Run locally
 
@@ -53,11 +54,11 @@ For a concise maintainer guide, see [`docs/verification.md`](./docs/verification
 
 ## Using the reference
 
-- Switch among the six tabs; each tab has a stable URL hash.
-- Filter the harness, provider, and infrastructure matrices to the tools or capabilities you care about, and the ADE table to the platform you're on.
+- Switch among the seven tabs; each tab has a stable URL hash.
+- Filter the harness, provider, and infrastructure matrices to the tools or capabilities you care about, the ADE table to the platform you're on, and the Bots table to who hosts the always-on machine.
 - Select cells and rows for source links, qualifications, and fuller explanations.
 - Choose dark, light, or system theme.
-- Share specific sections with hashes such as `#harnesses`, `#portability`, `#permissions`, `#ades`, `#providers`, `#infra`, or an individual layer such as `#c-mcp`.
+- Share specific sections with hashes such as `#harnesses`, `#portability`, `#permissions`, `#ades`, `#bots`, `#providers`, `#infra`, or an individual layer such as `#c-mcp`.
 
 A collapsed **What's new** list at the foot of every tab records reader-facing changes; `#changes` opens it.
 

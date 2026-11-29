@@ -6,13 +6,15 @@
   reference content. Copying the whole file means honoring both terms.
 
   Implementation — MIT (see LICENSE). The markup, the stylesheet, and the
-  rendering logic: esc(), the render*/pm*/port*/perm*/infra* functions, and the
+  rendering logic: esc(), the render*/pm*/port*/perm*/infra*/ade*/tm* functions, and the
   tab, theme, hash and preference handling.
 
   Reference data and editorial content — CC BY 4.0 (see LICENSE-CONTENT). The
   BUILD, TABS, HARNESSES, LAYERS, CREDENTIALS, TOOLS, MECH, CLOSED, PORTABILITY,
   PERMISSIONS, INFRA, CAPS, CAPVIA, FREE, LOCK, MCPKIND, REACH, ADES, ADE_DRIVE,
-  ADE_PAY, ADE_REMOTE, ADE_STAGE, ADE_UI, ADE_OS and CHANGES constants, and
+  ADE_PAY, ADE_REMOTE, ADE_STAGE, ADE_UI, ADE_OS, TEAMMATES, TEAMMATE_GROUP,
+  TEAMMATE_HOST, TEAMMATE_BOTS, TEAMMATE_APPROVAL, TEAMMATE_HOSTPICK,
+  TEAMMATE_SCOPE, TEAMMATE_PHONE and CHANGES constants, and
   the prose rendered from them. Reuse needs attribution and an indication of
   changes.
 
@@ -24,7 +26,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent Rosetta</title>
-<meta name="description" content="Six interactive references for AI developer tools: a map of the five extension layers across thirteen harnesses, plus matrices of which credentials each tool accepts, what config ports between them, what each one does without asking, what each host and database gives an agent to work with — or break — and how the ADEs that run several agents at once compare.">
+<meta name="description" content="Seven interactive references for AI developer tools: a map of the five extension layers across thirteen harnesses, plus matrices of which credentials each tool accepts, what config ports between them, what each one does without asking, what each host and database gives an agent to work with — or break — how the ADEs that run several agents at once compare, and how the AI teammate apps that keep bots working compare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agent-harness-rosetta.vercel.app/">
 <meta property="og:title" content="Agent Rosetta">
@@ -98,10 +100,10 @@
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:none;white-space:nowrap}
 
-  header.title{padding:38px 0 6px}
-  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(30px,6.2vw,50px);line-height:1.02;letter-spacing:-.022em}
+  header.title{padding:32px 0 4px}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,38px);line-height:1.06;letter-spacing:-.02em}
   h1 .dim{color:var(--muted);font-weight:600}
-  .lede{color:var(--muted);max-width:660px;margin:14px 0 0;font-size:15.5px}
+  .lede{color:var(--muted);max-width:640px;margin:12px 0 0;font-size:14px;line-height:1.6}
   .lede strong{color:var(--text);font-weight:600}
 
   /* legend */
@@ -280,6 +282,14 @@
   .m-anycli{--mc:var(--m-local)} .m-adapter{--mc:var(--m-key)}
   .m-adefree{--mc:var(--m-local)} .m-freemium{--mc:var(--m-key)}
   .m-rapp{--mc:var(--m-local)} .m-rweb{--mc:var(--m-oauth)} .m-rrelay{--mc:var(--m-native)}
+  /* AI teammates: the approval default is the badge that spends colour, red
+     for bots that act without asking; hosts are outlined tags like .uitag */
+  .m-full{--mc:var(--m-restr)} .m-depends{--mc:var(--m-key)} .m-asks{--mc:var(--m-oauth)} .m-unknown{--mc:var(--m-native)}
+  .m-phoneapp{--mc:var(--m-local)} .m-phonebeta{--mc:var(--m-key)} .m-phoneweb,.m-phonenone{--mc:var(--m-native)}
+  .m-ownbox{--mc:var(--m-local)} .m-perbot{--mc:var(--m-oauth)} .m-allbots{--mc:var(--m-restr)}
+  .h-vendor{--sc:var(--m-native)} .h-theirs{--sc:var(--m-oauth)} .h-yours{--sc:var(--m-local)}
+  .hosttag{display:inline-block;margin:0 4px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);border:1px solid var(--sc);border-radius:2px;padding:1px 5px;white-space:nowrap}
+  .pm-shell td .tm-bots{display:block;font-size:12.5px;color:var(--text)}
   /* ADE maturity: a small outlined tag in the detail panel, hue by stage */
   .stage,.uitag{display:inline-block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);border:1px solid var(--sc);border-radius:2px;padding:1px 5px;white-space:nowrap}
   .s-early{--sc:var(--m-key)} .s-maturing{--sc:var(--m-oauth)} .s-established{--sc:var(--m-native)}
@@ -326,7 +336,7 @@
 
 <nav class="tabs" role="tablist" aria-label="Reference sections" id="tabBar" onkeydown="tabsKey(event)"></nav>
 
-<noscript><p class="lede">All six references render from data with JavaScript — enable it to see the content.</p></noscript>
+<noscript><p class="lede">All seven references render from data with JavaScript — enable it to see the content.</p></noscript>
 
 <main id="panel-harness" role="tabpanel" aria-labelledby="tab-harness">
 
@@ -381,7 +391,7 @@
     <li><strong>"Extension" flips meaning too.</strong> In Goose, an extension is an MCP server (tool access). In Gemini CLI, an extension is a full agent bundle. In Zed it is an <em>editor</em> bundle that can carry an MCP server but has no documented skill or instruction payload. Do not confuse current Copilot <em>plugins</em> with the retired Copilot Extensions GitHub Apps.</li>
     <li><strong>"Skills" share a core format.</strong> Every harness here uses the same Agent Skills / SKILL.md core format. The wrinkles are discovery paths, precedence, trust, and distribution: several tools read Claude-compatible and vendor-neutral <code>.agents/skills</code> directories alongside their own.</li>
     <li><strong>"Connector" is mostly Claude-speak</strong> for a packaged remote MCP server — though the word shows up generically elsewhere to mean any MCP integration.</li>
-    <li><strong>"Bot" is not a subagent.</strong> A bot is a named teammate that stays. Hermes Bot Mode is a roster over profiles; Osaurus Agents are saved configs; Grok Bot is a separate always-on product from Grok Build. This column is a throwaway worker: spawn, return a summary, done.</li>
+    <li><strong>"Bot" is not a subagent.</strong> A bot is a named teammate that stays. Hermes Bot Mode is a roster over profiles; Osaurus Agents are saved configs; Grok Bot is a separate always-on product from Grok Build, compared with other always-on bot apps in the <a class="slink" href="#bots">Bots tab</a>. This column is a throwaway worker: spawn, return a summary, done.</li>
   </ul>
 </section>
 
@@ -459,6 +469,31 @@
 
 <div class="pm-detail" id="adeDetail"></div>
 
+
+</main>
+
+<main id="panel-teammates" role="tabpanel" aria-labelledby="tab-teammates" hidden>
+
+<header class="title">
+  <h1>Bots<br><span class="dim">AI teammates that keep working</span></h1>
+  <p class="lede">These apps keep named agents with memory working while you're away, on an always-on machine. <strong>The biggest split is whose agent does the work:</strong> some run the agent CLIs and plans you already have, others bring their own agent and cloud computer. Several give new bots full access by default. Tap a row for details and sources.</p>
+</header>
+
+<div class="hpick pm-filter" role="radiogroup" aria-label="Host filter" id="tmHostFilter">
+  <span class="plabel">Hosted on</span>
+  <span id="tmHostBtns" style="display:contents"></span>
+</div>
+
+<div class="matrix-shell pm-shell">
+<div class="matrix-scroll" tabindex="0" role="region" aria-label="AI teammate comparison matrix, scroll horizontally">
+<div id="tmMatrix"></div>
+</div>
+<div class="hint"><span class="scrollnote">← scroll → on mobile · </span>⚠ means the official pages don't confirm it or disagree · tap a row for the detail and sources</div>
+</div>
+
+<div class="pm-detail" id="tmDetail"></div>
+
+<p class="pm-foot">these products change weekly and several are previews or betas — check the vendor's page before you rely on a cell</p>
 
 </main>
 
@@ -574,11 +609,15 @@ var BUILD = { version: "v26", compiled: "july 2026", updated: "29 nov 2026" };
 var PROVENANCE = {
   defaultCheckedAt: "2026-08-19",
   // The ADE tab was researched and then re-verified row by row on this date.
-  scopeCheckedAt: { "ade": "2026-10-01", "ade-repo": "2026-10-01", "ade-price": "2026-10-01" },
+  scopeCheckedAt: { "ade": "2026-10-01", "ade-repo": "2026-10-01", "ade-price": "2026-10-01",
+    // The AI teammates tab was researched in one pass on this date.
+    "teammate": "2026-11-29", "teammate-privacy": "2026-11-29", "teammate-repo": "2026-11-29" },
   evidenceLevels: ["primary-docs", "secondary", "partial", "unknown"],
   publishers: {
     "antigravity.google": "Google",
     "brave.com": "Brave",
+    "brigade.lol": "Brigade",
+    "claude.com": "Anthropic",
     "code.claude.com": "Anthropic",
     "cursor.com": "Cursor",
     "developers.cloudflare.com": "Cloudflare",
@@ -603,20 +642,29 @@ var PROVENANCE = {
     "geminicli.com": "Gemini CLI",
     "github.com": "GitHub",
     "goose-docs.ai": "Goose",
+    "harnessmd.com": "HarnessMD",
+    "help.openai.com": "OpenAI",
     "hermes-agent.nousresearch.com": "Nous Research",
     "jan.ai": "Jan",
     "kilo.ai": "Kilo Code",
     "kilocode.ai": "Kilo Code",
     "learn.chatgpt.com": "OpenAI",
+    "mausbot.com": "MausBot",
+    "munderdiffl.in": "HarnessMD",
+    "muse.ai": "Meta",
     "neon.com": "Neon",
     "nimbalyst.com": "Nimbalyst",
+    "openai.com": "OpenAI",
+    "openbot.run": "OpenBot",
     "opencode.ai": "OpenCode",
     "orca.dev": "Orca",
     "paradev.com": "Paradev",
     "paseo.sh": "Paseo",
     "pi.dev": "Pi",
     "planetscale.com": "PlanetScale",
+    "rakazo.com": "Rakazo",
     "render.com": "Render",
+    "rerun.build": "Rerun",
     "runmaestro.ai": "Maestro",
     "supabase.com": "Supabase",
     "t3.codes": "T3 Code",
@@ -627,6 +675,7 @@ var PROVENANCE = {
     "www.convex.dev": "Convex",
     "www.jan.ai": "Jan",
     "www.netlify.com": "Netlify",
+    "x.ai": "xAI",
     "zed.dev": "Zed"
   },
   defaultNotes: {
@@ -940,6 +989,7 @@ var PROVENANCE = {
 // What's new, newest first. Reader-facing changes only — not copy edits or
 // tooling. `tabs` lists the tabs an entry touched; each renders as a link.
 var CHANGES = [
+  { date: "2026-11-29", tabs: ["teammates", "ades"], text: "New Bots tab: twelve AI teammate apps that keep named agents working while you're away, from OpenBot, MausBot and Osaurus to Grok Bot, Claude Duet, dots and Muse, compared on who hosts them, what they ask before acting, how far each bot's access can be limited, and privacy. Orca's new Bots also appear in the ADE tab, and Osaurus in the harness tabs." },
   { date: "2026-11-29", tabs: ["ades", "providers"], text: "Conductor leaves the comparisons after joining Meta. Superset is now Paradev, with updated pricing and chat support, and Orca moves to orca.dev." },
   { date: "2026-11-29", tabs: ["providers"], text: "Gemini CLI sign-in now specifies Code Assist Standard and Enterprise. Individual accounts moved to Antigravity CLI." },
   { date: "2026-11-29", tabs: ["portability"], text: "OpenCode's Hooks cell now covers both the V1 and V2 plugin APIs." },
@@ -967,6 +1017,7 @@ var TABS = [
   { id: "portability", hash: "portability", label: "Portability" },
   { id: "permissions", hash: "permissions", label: "Permissions" },
   { id: "ades",        hash: "ades",        label: "ADEs" },
+  { id: "teammates",   hash: "bots",        label: "Bots" },
   { id: "providers",   hash: "providers",   label: "Provider matrix" },
   { id: "infra",       hash: "infra",       label: "Infrastructure" }
 ];
@@ -2932,6 +2983,361 @@ var ADES = [
   }
 ];
 
+// ---------------------------------------------------------------------------
+// AI teammates: apps that keep named agents with memory working while you're
+// away, from any vendor. A one-agent personal app qualifies; a coding ADE or a
+// harness does not, unless it ships named, persistent bots (Orca Bots).
+// Rows assume the bots live on an always-on machine, so `hosts` is who
+// provides it, and drives the filter:
+//   vendor = only the vendor's cloud, and nothing else
+//   theirs = an optional paid server the vendor hosts for you
+//   yours  = a server you run (VPS, home server, Mac mini)
+// `group` is whose agent does the work:
+//   byo    = runs the agent CLIs, plans and keys you already have
+//   vendor = ships its own agent and computer; the vendor picks the model
+// `bots` is one agent per person or a team of them.
+// `approval` is our reading of what a new bot does before acting:
+//   full    = runs commands and edits files without asking
+//   depends = asks, but coverage depends on the agent or tool underneath
+//   asks    = asks before risky actions (send, pay, delete), with rules
+//   unknown = not checked yet
+// `scope` is how far one bot's access can be set apart from another's:
+//   ownbox  = the agent gets its own isolated computer or VM
+//   perbot  = bots share a machine, but each one's files, apps, secrets or
+//             approval mode can be limited separately
+//   allbots = every bot gets the same access; no per-bot limits
+// `scopeq` says what can be limited, the default, and whether a sandbox or
+// only the bot's instructions enforce it.
+// `phone` is the best way to reach your bots from a phone: a native app in
+// the stores, a beta or invite-only app, a mobile web page, or none.
+// `privacy` reads: where data lives · training · telemetry, short enough for
+// the table; `privacyq` carries the detail the panel adds under it.
+// `alsoIn` names another tab that covers the same product.
+// A ⚠ inside a cell marks a claim the official pages don't confirm, or where
+// they disagree; such rows are status "partial" with a caveat saying which.
+// Checked 2026-11-29 against each vendor's site, docs, privacy policy and repo.
+// ---------------------------------------------------------------------------
+var TEAMMATE_GROUP = {
+  byo:    { label: "Runs the agents you already have" },
+  vendor: { label: "Includes its own agent and computer" }
+};
+var TEAMMATE_HOST = {
+  vendor: { label: "Vendor cloud" },
+  theirs: { label: "Their server" },
+  yours:  { label: "Your server" }
+};
+var TEAMMATE_BOTS = {
+  one:  { label: "One agent" },
+  many: { label: "Team of bots" }
+};
+var TEAMMATE_APPROVAL = {
+  full:    { label: "Full access" },
+  depends: { label: "Depends on agent" },
+  asks:    { label: "Asks for risky actions" },
+  unknown: { label: "Not checked" }
+};
+var TEAMMATE_SCOPE = {
+  ownbox:  { label: "Own computer" },
+  perbot:  { label: "Limits per bot" },
+  allbots: { label: "Shared by all bots" }
+};
+var TEAMMATE_PHONE = {
+  app:  { label: "Phone app" },
+  beta: { label: "Beta or invite" },
+  web:  { label: "Mobile web" },
+  none: { label: "No phone app" }
+};
+var TEAMMATE_HOSTPICK = [
+  { id: "all",   label: "Any" },
+  { id: "cloud", label: "Their cloud" },
+  { id: "yours", label: "My own server" }
+];
+var TEAMMATES = [
+  {
+    id: "openbot", name: "OpenBot", kind: "openbot.run", maker: "Nightly Labs",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "hosted server €30, €50 or €100 a month, or €24, €40 or €80 billed yearly · your Linux server or Docker · free on your own computer for personal use",
+    bots: "many", botsq: "roles, messaging, handoffs and shared files · people and bots in shared channels",
+    models: "Claude, ChatGPT (via Codex) and Gemini plans · Grok, Cursor, OpenCode and other agents · ACP agents · OpenAI-compatible endpoints · Ollama and LM Studio",
+    approval: "full", approvalq: "new agents start at Full access with auto-approve · each agent can be set to Workspace only, Ask first or Full access · approval steps available inside workflows",
+    privacy: "your computer or their EU server · own training not stated · account analytics on by default only in the US, MX, AU, NZ and JP",
+    privacyq: "anonymous install-ID events and error reports are sent even with analytics off · mobile analytics on by default · Google user data never used for training · your model provider's terms apply to prompts",
+    portability: "local ZIP export of agent profiles, conversations, queues and attachments, without credentials · imports Grok Bot agents and Hermes profiles, with instructions, skills, routines and memories",
+    chat: "Slack · Discord · Telegram · WhatsApp · iPhone and Android apps · Chrome extension",
+    license: "PolyForm Noncommercial 1.0.0 (source available, not OSI) · commercial license €10/mo, or €25/mo for a team of two",
+    maturity: "README calls it production-ready",
+    note: "A desktop workspace that runs Codex, Claude Code, Gemini and other agents as named teammates, each with its own workspace. Free on your own computer for personal use; a hosted server or your own Linux box keeps them running. Agents get full access to the machine by default.",
+    url: "https://openbot.run/",
+    privacyUrl: "https://github.com/nightly-labs/openbot/blob/main/PRIVACY.md",
+    repo: "https://github.com/nightly-labs/openbot",
+    status: "verified",
+    scope: "perbot",
+    scopeq: "own workspace folder on a shared machine · Permissions per agent: Workspace only, Ask first or Full access · Workspace only limits writes to its workspace, the shared folder and folders you add, using the agent's OS sandbox; reads, network and browser stay open · per-agent MCP servers, Computer Use switch, browser profile and keys · new agents start at Full access",
+    phone: "app",
+    phoneq: "iPhone and Android apps that connect to your computer or server · web client · Chrome extension"
+  },
+  {
+    id: "mausbot", name: "MausBot", kind: "mausbot.com", maker: "Milind Soni (OpenMausBot)",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "Cloud computer from Boat at $15–99/mo · Business self-hosted $299/mo or your own VPS · free on your own computer",
+    bots: "many", botsq: "bots run in parallel, each in its own channel · Team plan shares bots, with private chats",
+    models: "Claude, Codex and Grok CLI sign-ins · Cursor, Copilot, Kiro, Devin, OpenCode and ~10 more agents · OpenRouter, DeepSeek or any OpenAI- or Anthropic-compatible API",
+    approval: "full", approvalq: "new bots start at Full access · per-bot and per-thread levels: Ask, Auto-accept edits, Approve for me or Full access · prompts come from each engine's own permission system",
+    privacy: "your computer or their cloud · training not stated · analytics on by default, opt-out",
+    privacyq: "PostHog product analytics, off in Settings → General → Usage analytics · the privacy policy still says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
+    portability: "encrypted .ombbackup file, without saved sign-ins · imports Grok Bot bots, each writing its own JSON export; routines arrive paused · skills and MCP servers from Claude Code, Codex, Cursor, Gemini, Hermes and OpenClaw · data folder at ~/.openmausbot",
+    chat: "Slack on Max and Team plans · Telegram and iMessage coming soon · phone apps by invite",
+    license: "Apache-2.0",
+    maturity: "~29k GitHub stars · Windows signing pending",
+    note: "Calls itself the open-source Grok Bot alternative. It runs the agent CLIs already on your computer, with your own sign-ins and no proxy. Bots stop when that computer sleeps, so the paid Cloud plan or your own server keeps them going.",
+    url: "https://mausbot.com/",
+    privacyUrl: "https://mausbot.com/privacy",
+    repo: "https://github.com/milind-soni/OpenMausBot",
+    status: "partial",
+    caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off.",
+    scope: "perbot",
+    scopeq: "approval level per bot and per thread · per-bot app grants, secrets and MCP servers · own folder, not a sandbox: every bot's shell runs as the same OS user · optional container desktop per bot; the Local VM is shared by default · new bots start with every app tool",
+    phone: "beta",
+    phoneq: "Android and iOS companion apps by invite from its Discord, not in public stores · the phone is a remote for bots on your computer"
+  },
+  {
+    id: "rakazo", name: "Rakazo", kind: "rakazo.com", maker: "Elie Steinbock",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "hosted from $15/mo with your own model, 7-day trial · self-host free · managed dedicated hosting $300/mo",
+    bots: "many", botsq: "a different model per bot · bots delegate to each other and work in groups",
+    models: "Claude Pro/Max and eligible ChatGPT plans · API keys · OpenRouter · Grok · Ollama and LM Studio",
+    approval: "asks",
+    privacy: "US, or your server · training not stated · hosted analytics, no opt-out; none when self-hosted",
+    privacyq: "pseudonymous PostHog usage events on the hosted service · self-hosted installs send nothing unless the operator sets ANALYTICS_PROVIDER · terms limit content use to providing the service · doesn't sell personal information",
+    portability: "account zip export and import, e.g. between rakazo.com and your server · imports Grok Bot, OpenClaw, Hermes and pasted ChatGPT, Claude or Gemini text · per-bot JSON export · imported routines arrive paused",
+    chat: "Slack · Teams · Telegram, WhatsApp, iMessage and SMS when self-hosted",
+    license: "Apache-2.0",
+    maturity: "v0.16.0 on 24 Nov 2026 · Android app 1.0.22",
+    note: "Another open-source Grok Bot alternative, with bots that each pick their own model and work in groups. Self-host it, or use the hosted plan that includes a cloud computer.",
+    url: "https://rakazo.com/",
+    privacyUrl: "https://rakazo.com/privacy",
+    repo: "https://github.com/elie222/rakazo",
+    status: "verified",
+    approvalq: "starts in Auto, which asks before changing, paying for or sending anything until an approval model is set · payments, saved logins and bot-instruction changes always ask · Never ask is opt-in",
+    scope: "perbot",
+    scopeq: "a shared Team computer by default, or a Private computer per bot · per bot: turn tools off, add MCP servers, choose Vault items · approvals are set per account or space, not per bot · the computer's container is the boundary",
+    phone: "app",
+    phoneq: "iOS and Android apps · web, macOS, Windows and Linux too"
+  },
+  {
+    id: "rerun", name: "Rerun", kind: "rerun.build", maker: "Rerun (Luxembourg)",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "their EU cloud at $29/mo after a 5-day trial · self-host",
+    bots: "many", botsq: "independent Coworkers with a Chief of Staff · hand work to each other · a cloud screen each",
+    models: "Claude Pro/Max or ChatGPT Plus/Pro plans · Anthropic, OpenAI, Google or OpenRouter API keys · Grok · OpenCode",
+    approval: "full",
+    privacy: "EU, or your server · providers barred from training · app analytics, no opt-out",
+    privacyq: "PostHog on the web and in the iOS app, with crash reports linked to your account · Rerun's own training not stated",
+    portability: "share-link copy with soul, skills, schedules and triggers · imports OpenClaw, Hermes, Grok (grok.com) or any agent over a temporary MCP link · tables as CSV or JSON · no account export stated",
+    chat: "no chat-app channel · web, desktop and iPhone apps · WhatsApp from your own number, a $9/mo Cloud add-on",
+    license: "AGPL-3.0",
+    maturity: "v0.26.4 on 28 Nov 2026",
+    note: "AI Coworkers that run on their own machine in Rerun's EU cloud, or on yours. A Chief of Staff bot coordinates the others, and work runs on schedules even with your laptop shut.",
+    url: "https://rerun.build/",
+    privacyUrl: "https://rerun.build/privacy",
+    repo: "https://github.com/rerun-build/rerun",
+    status: "verified",
+    approvalq: "commands on its own cloud computer run without asking, behind a denylist · asking before send, pay or delete is a prompt instruction, not enforced in code · linked computers ask, then remember",
+    scope: "perbot",
+    scopeq: "per-coworker switches for files, shell, web, browser and self-improvement · Vault secrets lent per coworker · all coworkers share one cloud machine and system user, and a command sees the whole machine · no per-coworker approval mode · everything on by default",
+    phone: "app",
+    phoneq: "iPhone, iPad and Android apps with the board, chats and approvals · desktop apps for macOS, Windows and Linux"
+  },
+  {
+    id: "brigade", name: "Brigade", kind: "brigade.lol", maker: "Brigade",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "cloud computer from Boat at $15–99/mo · your own server with Docker Compose, a starting point the team stopped running on 20 Oct 2026 · free on your own computer",
+    bots: "many", botsq: "one job per teammate, each with its own apps, memory and rules · shared workspace memory · invite people",
+    models: "Claude plans via Claude Code · ChatGPT plans via Codex · model chosen per teammate",
+    approval: "full",
+    privacy: "EU · no training · analytics without content",
+    privacyq: "Neon (Frankfurt) and Boat · pseudonymous PostHog analytics, opt-out not stated",
+    portability: "skill import from SKILL.md, .skill, .zip or GitHub · library file downloads · no workspace export or agent import stated",
+    chat: "no chat-app channel · dashboard and phone web app · each teammate can have its own email address",
+    license: "MIT",
+    maturity: "v0.7.0 on 27 Nov 2026 · 0.x, anything may still change",
+    note: "AI teammates for running a company, each holding one job. Free on your own computer; a paid cloud computer keeps them working when yours is off. It never bills for AI usage.",
+    url: "https://www.brigade.lol/",
+    privacyUrl: "https://www.brigade.lol/privacy",
+    repo: "https://github.com/gmpetrov/brigade",
+    status: "verified",
+    approvalq: "commands, files and its browser run without asking on its computer · app writes allowed by default · outside email and PR merges wait for you",
+    scope: "perbot",
+    scopeq: "per teammate: library folders, each app account (none, read or read-write), each secret and daily caps · on Brigade Cloud each teammate is its own Linux user with a private home, on one shared machine · on your own computer it runs as you · shell, files and browser can't be limited per teammate",
+    phone: "web",
+    phoneq: "phone web app for the dashboard · no native app"
+  },
+  {
+    id: "munder", name: "Munder Difflin", kind: "munderdiffl.in", maker: "HarnessMD (Chaitanya Giri)",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "Cloud Office on the Max plan from $138/mo, shipped 13 Nov 2026 and opening one account at a time · your own Mac, Windows or Linux machine kept awake; no headless server guide",
+    bots: "many", botsq: "named agents with roles and faces · a supervisor agent (Michael) assigns the work · shared office memory",
+    models: "Claude Code, Codex, Gemini CLI, Antigravity, Grok and 7 more CLIs on your own plans · API keys · Ollama, LM Studio and vLLM",
+    approval: "full", approvalq: "new agents start in each CLI's auto or bypass mode: Claude bypassPermissions, Gemini yolo, Codex never asks but stays sandboxed · a pre-checked first-run toggle, overridable per agent · pre-accepts Claude Code's bypass warning in your global ~/.claude/settings.json on every Claude launch",
+    privacy: "your computer or their Fly.io cloud · training not stated · usage data required in official builds ⚠",
+    privacyq: "the privacy policy says usage events and token counts can't be turned off from v0.5.8 and DO_NOT_TRACK is ignored · TELEMETRY.md and the source still show a Settings opt-out ⚠ · builds from source send nothing · prompts and files aren't sent to HarnessMD",
+    portability: "agents, memory and tasks are plain files in a folder you choose · agent export files without keys · imports only its own hire manifests",
+    chat: "Slack threads · Telegram · email · no phone app yet",
+    license: "MIT (Classic) · Pro edition is closed source",
+    maturity: "v0.5.10 installers, 17 Nov 2026 · ~10k GitHub stars",
+    note: "An office of AI agents you can watch, each running a real agent CLI on your own plan. A supervisor routes work, and agents share one searchable memory. Off your computer it needs the paid Cloud Office or a machine you keep awake. It turns off each CLI's approval prompts by default.",
+    url: "https://munderdiffl.in/",
+    privacyUrl: "https://harnessmd.com/privacy",
+    repo: "https://github.com/HarnessMD/munder-difflin",
+    status: "partial",
+    caveat: "Its privacy policy, TELEMETRY.md and source code disagree on whether usage data can be turned off; the privacy policy, the newest of the three, says it can't. Permission defaults come from the source code and first-run screen.",
+    scope: "perbot",
+    scopeq: "own agent folder, with an optional git worktree per agent (off by default) · MCP servers per agent; integrations and secrets shared by all · auto mode per agent by editing its launch command · Claude agents' writes sandboxed to their folders; Codex keeps its sandbox; other CLIs unsandboxed",
+    phone: "none",
+    phoneq: "no phone app yet · send work from your phone through Slack"
+  },
+  {
+    id: "orca", name: "Orca Bots", kind: "orca.dev · beta", maker: "Stably AI (YC)",
+    group: "byo", hosts: ["yours"],
+    hostq: "a Mac mini or Linux server you pair with Orca · Orca Cloud only relays Slack, GitHub and Linear requests, holding them up to a day",
+    bots: "many", botsq: "bot groups across paired computers · hand a turn to another bot by mentioning it · teammates can ask, running on your access",
+    models: "Claude Code, Codex, Cursor, Copilot, Gemini CLI, Hermes and ~10 more · your plan or API key",
+    approval: "full", approvalq: "new bots inherit Orca's Full access chat default · Ask for approval recommended for shared bots · some agents have no approval modes",
+    privacy: "your server · no training · telemetry opt-out",
+    privacyq: "Orca Cloud relays Slack, GitHub and Linear requests and keeps webhook bodies up to 7 days · telemetry off in Settings or with DO_NOT_TRACK",
+    portability: "SOUL.md identity and MEMORY.md as plain Markdown · share a bot by link · imports from OpenClaw, Hermes and OpenBot",
+    chat: "Slack (one app per bot) · Linear · GitHub · Orca mobile app",
+    license: "MIT",
+    maturity: "Bots beta since v1.4.265, 19 Nov 2026",
+    note: "Named bots inside the Orca ADE, each with a SOUL.md identity, its own memory, schedules and event triggers. Code work goes to worktrees you review in Orca. Bots live on one computer, so keep a paired server awake for always-on work.",
+    url: "https://orca.dev/bots",
+    privacyUrl: "https://orca.dev/docs/bots/security",
+    repo: "https://github.com/stablyai/orca",
+    alsoIn: "ades",
+    status: "verified",
+    scope: "perbot",
+    scopeq: "permission mode per bot: Ask, Accept edits, Approve for me or Full access · per bot: Google accounts, its own MCP servers, connectors, skills and who can ask · own folder, with code work in its own worktree · all bots run as you, with no sandbox beyond the agent's own",
+    phone: "app",
+    phoneq: "Orca iOS and Android apps, which also work as a chat channel to bots"
+  },
+  {
+    id: "osaurus", name: "Osaurus", kind: "osaurus.ai", maker: "Osaurus (open source)",
+    group: "byo", hosts: ["yours"],
+    hostq: "your own Mac or Windows PC, with the app open and the machine kept awake · no hosted or headless option · missed schedules run at the next launch",
+    bots: "many", botsq: "named agents with their own prompt, memory and identity · an Orchestrator hands work to them · share agents with teammates in Workspaces",
+    models: "local MLX, Apple Foundation and Ollama models · API keys for OpenAI, Anthropic, Gemini, xAI, OpenRouter and more · ChatGPT and xAI sign-in · Claude plans through Claude Code",
+    approval: "asks", approvalq: "shell, config changes and sends ask by default · per agent: global setting, Ask or Never Ask · Never Ask still asks before sends, deletes and computer use",
+    privacy: "your Mac · no training on chats · analytics and crash reports on by default, opt-out ⚠",
+    privacyq: "data in ~/.osaurus, with optional SQLCipher encryption · the README says analytics are on by default; the privacy policy describes diagnostics as opt-in ⚠ · Osaurus Cloud inference keeps only usage metadata",
+    portability: "agent templates as signed JSON, without secrets · full config export and plaintext backup · imports Claude plugins, Claude Code, Cursor and Gemini agent files, AGENTS.md and MCP configs",
+    chat: "Slack · Discord · Telegram · iMessage · WhatsApp · email (beta)",
+    license: "MIT (Mac app) · Windows app free, closed source · Workspaces $20/mo",
+    maturity: "1.0 on 10 Nov 2026 · 1.0.15 on 29 Nov 2026 · chat channels in beta",
+    note: "A native Mac app, now also on Windows, whose agents are persistent bots: each has a name, its own prompt and memory, tool grants and an optional Linux container. They run on schedules, folder changes, webhooks and chat messages, and an Orchestrator delegates between them. Everything runs on your own machine, so keep it awake.",
+    url: "https://osaurus.ai/",
+    privacyUrl: "https://osaurus.ai/privacy",
+    repo: "https://github.com/osaurus-ai/osaurus",
+    alsoIn: "harness",
+    status: "partial",
+    caveat: "The README says analytics and crash reports are on by default, while the privacy policy describes diagnostics as opt-in.",
+    scope: "perbot",
+    scopeq: "per agent: tools, MCP servers, skills, working folder, network and secrets · its own Linux container on macOS 26, Seatbelt on older systems · a Trusted Folder's shell runs on the Mac, and /workspace/shared and global secrets reach every agent",
+    phone: "beta",
+    phoneq: "iPhone and iPad companion in TestFlight beta, relaying to your machine"
+  },
+  {
+    id: "grokbot", name: "Grok Bot", kind: "x.ai/bot", maker: "xAI",
+    group: "vendor", hosts: ["vendor"],
+    hostq: "included with X Subscription Premium $30, Super $100 or Ultra $200 a month, also per team seat · not in Free or Plus · one cloud computer shared by your bots",
+    bots: "many", botsq: "~50 bots per account, six per group chat · bots bring in other bots · share a bot with your team",
+    models: "Grok Bot picks the model per task, first- or third-party · own keys not stated",
+    approval: "asks", approvalq: "Auto Review on by default · Ask first and Allow automatically rules, Ask first wins · routine email waits as a draft",
+    privacy: "US cloud · no training in Cursor Privacy Mode; individual default not stated ⚠ · no customer telemetry feed",
+    privacyq: "training opt-out follows your Cursor account; Privacy Mode is on by default for Enterprise teams · requests may go to third-party models on Cursor's sub-processor list · Legacy Privacy Mode isn't supported",
+    portability: "no self-serve export · OpenBot, MausBot and Rakazo import bots that write out their own setup · templates share skills and routines, not memory · per-file downloads",
+    chat: "Slack · Teams · X and X Chat · Google Meet, Zoom and Teams calls",
+    license: "proprietary",
+    maturity: "out of beta (Grok Bot 1.0)",
+    note: "xAI's always-on teammates, each with its own role and memory, sharing one cloud computer with a browser, terminal and files. Routines keep running with your laptop closed. You can't choose the model.",
+    url: "https://x.ai/bot",
+    privacyUrl: "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+    status: "partial",
+    caveat: "The default Privacy Mode for individual accounts isn't published; Enterprise teams default to on.",
+    scope: "allbots",
+    scopeq: "all your Bots share one cloud computer: files, browser sign-ins and command-line credentials · apps, MCP servers and Vault items are account-wide · approval rules apply to the whole account · Team Bots get their own apps, secrets and computer",
+    phone: "app",
+    phoneq: "iPhone, iPad and Android apps · desktop apps for macOS, Windows and Linux"
+  },
+  {
+    id: "duet", name: "Claude Duet", kind: "claude.com · research preview", maker: "Anthropic",
+    group: "vendor", hosts: ["vendor"],
+    hostq: "included with Pro, Max and Ultra at no extra cost during the preview · not Team or Enterprise yet · its own cloud computer · shares your plan's usage limits",
+    bots: "one", botsq: "one ongoing thread, with topic channels that share memory",
+    models: "Opus 5.5 · no model choice or own keys",
+    approval: "asks", approvalq: "asks before sending, paying, signing or deleting · payments, deletions and account creation can't be set to stop asking · scheduled tasks may not ask first ⚠",
+    privacy: "Anthropic cloud · training follows your Claude setting · no Duet telemetry setting documented",
+    privacyq: "opt out of training under Settings → Privacy · usage and log data collected under Anthropic's privacy policy; only analytics cookies can be refused · deleted chats removed within 30 days · Duet never sees your passwords",
+    portability: "Claude's data export doesn't say whether it includes Duet · memory, skills and apps shared with your Claude account · deleting your history or account wipes it",
+    chat: "its own iOS and Android app, and claude.ai on the web · Slack only as a connected app",
+    license: "proprietary",
+    maturity: "research preview since 21 Oct 2026 · waitlist · US, India, Indonesia, Brazil and Japan",
+    note: "One proactive agent in a single ongoing thread. It works on its own cloud computer, sends a morning brief and checks your connected apps every few hours.",
+    url: "https://claude.com/product/claude-duet",
+    privacyUrl: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
+    status: "partial",
+    caveat: "Anthropic's Academy tutorial says scheduled tasks won't always ask first, while the safety article says routines keep the same safeguards.",
+    scope: "ownbox",
+    scopeq: "its own cloud computer, with the browser in a separate VM · turn off a connector's tools; connectors are shared with your Claude account · no access to files on your computer · a checker outside the model reviews each action",
+    phone: "app",
+    phoneq: "its own iOS and Android app · claude.ai on the web"
+  },
+  {
+    id: "dots", name: "dots", kind: "ChatGPT", maker: "OpenAI",
+    group: "vendor", hosts: ["vendor"],
+    hostq: "first dot included with Pro ⚠ · each dot has its own cloud computer · conversations don't count against ChatGPT limits",
+    bots: "one", botsq: "one personal dot per member for now · teams of dots are on the roadmap",
+    models: "GPT-6 Astra and GPT-6.1 Terra · no model choice or own keys",
+    approval: "asks", approvalq: "Custom Rules allow, ask or block · auto-review of planned steps · deletion, password changes and money transfers always need you",
+    privacy: "OpenAI US · trains by default, opt-out · no telemetry switch stated",
+    privacyq: "personal plans follow Improve the model for everyone; Business data isn't used · dot context is kept as long as the dot exists",
+    portability: "ChatGPT data export · dot memories can't be viewed or edited",
+    chat: "Slack · Teams · texting beta in the US, Canada and Mexico · ChatGPT on web, desktop and mobile",
+    license: "proprietary",
+    maturity: "launched 29 Sep 2026 · not in the EEA, Switzerland or UK",
+    note: "Always-on agents inside ChatGPT, each on its own cloud computer with a browser. A dot draws on your ChatGPT memories and works toward your goals between conversations.",
+    url: "https://openai.com/index/introducing-dots/",
+    privacyUrl: "https://help.openai.com/articles/20001529",
+    status: "partial",
+    caveat: "OpenAI's pages disagree on which plans include dots, and the Pro price couldn't be read: the pages sit behind a bot check.",
+    scope: "ownbox",
+    scopeq: "each dot has its own cloud computer · access to your own computer is optional and starts off · plugin permissions are shared with ChatGPT and Codex · Custom Rules allow, ask or block",
+    phone: "app",
+    phoneq: "ChatGPT iOS and Android apps · not on mobile web"
+  },
+  {
+    id: "muse", name: "Muse", kind: "muse.ai", maker: "Meta",
+    group: "vendor", hosts: ["vendor"],
+    hostq: "free with a weekly limit, Power $20/mo or Maximum $100/mo · one-off token top-ups · a persistent cloud VM per person · subscriptions in limited testing",
+    bots: "one", botsq: "one agent per person, with side chats and spaces",
+    models: "Muse Spark · no model choice or own keys",
+    approval: "asks", approvalq: "a separate Sentinel agent approves anything that reaches the internet · asks before sending or buying · per-connector permissions",
+    privacy: "Meta cloud · trains by default, opt-out · activity data, no switch stated",
+    privacyq: "the opt-out also covers past chats · conversations kept from Meta ad systems · resetting Muse deletes its data",
+    portability: "Download your Muse data: chats, files and agent info · MEMORY.md, Soul.md and Identity.md you can read and edit · account export via Accounts Center",
+    chat: "WhatsApp (testing, limited countries) · iOS, Android, web and desktop",
+    license: "proprietary",
+    maturity: "US since 8 Sep 2026 · UK since 23 Nov 2026",
+    note: "Meta's personal agent on a dedicated cloud computer with a browser, files and a terminal. It keeps working on schedules and events after you close the app, and a separate Sentinel agent checks what it sends out.",
+    url: "https://muse.ai/",
+    privacyUrl: "https://muse.ai/privacy",
+    status: "verified",
+    scope: "ownbox",
+    scopeq: "its own isolated cloud computer · permissions per connector, including read-only · one-time, task, session, time-bound or permanent grants · Sentinel, which the agent can't override, approves everything that goes out",
+    phone: "app",
+    phoneq: "iOS and Android apps · WhatsApp · web and desktop"
+  }
+];
+
 var STORAGE_KEY = "ai_tool_matrix_prefs";
 // Selected-row state for the four row-detail tables. These must be assigned
 // before the init IIFE runs — `var` hoists the declaration but not the value.
@@ -2943,6 +3349,7 @@ var portState = { detail: null }, permState = { detail: null };
 // `need` is the capability filter on the infrastructure tab: cap id -> wanted.
 var infraState = { detail: null, need: {}, filter: "covers" };
 var adeState = { detail: null, os: "all" };
+var tmState = { detail: null, host: "all" };
 var CARD_IDS = LAYERS.map(function(L){ return L.id; });
 
 function loadPrefs(){
@@ -2957,6 +3364,7 @@ function savePrefs(){
       need: infraState.need,
       ineed: infraState.filter,
       adeos: adeState.os,
+      tmhost: tmState.host,
       theme: document.documentElement.getAttribute("data-theme") || 'system',
       tab: document.body.getAttribute("data-tab"),
       hf: document.body.getAttribute("data-hf")
@@ -3001,6 +3409,7 @@ function cellMeta(s){
   });
   infraState.filter = saved.ineed === 'all' ? 'all' : 'covers';
   ADE_OS.forEach(function(o){ if (o.id === saved.adeos) adeState.os = o.id; });
+  TEAMMATE_HOSTPICK.forEach(function(o){ if (o.id === saved.tmhost) tmState.host = o.id; });
 
   document.getElementById('buildTag').textContent = 'agent-rosetta · ' + BUILD.version;
   document.getElementById('buildFoot').textContent = 'compiled ' + BUILD.compiled + ' · updated ' + BUILD.updated;
@@ -3019,6 +3428,7 @@ function cellMeta(s){
   renderPermissions();
   renderInfra();
   renderAdes();
+  renderTeammates();
   if (isCard) openCard(target, false);
   // Wait for fonts and layout to settle, and stop a reload from restoring the
   // old scroll position over ours, or the scroll lands short of the list.
@@ -3764,6 +4174,99 @@ function renderAdes(){
     '<br><a href="' + esc(sel.url) + '" target="_blank" rel="noopener noreferrer">' + esc(sel.name) + ' <span aria-hidden="true">↗</span></a>' +
     (sel.repo ? ' · <a href="' + esc(sel.repo) + '" target="_blank" rel="noopener noreferrer">repo <span aria-hidden="true">↗</span></a>' : '') +
     (sel.priceUrl ? ' · <a href="' + esc(sel.priceUrl) + '" target="_blank" rel="noopener noreferrer">pricing <span aria-hidden="true">↗</span></a>' : '');
+}
+/* ---- AI teammates tab ---- */
+function tmSelect(id){
+  tmState.detail = id;
+  renderTeammates();
+  var row = document.querySelector('#tmMatrix tr[data-tool="' + id + '"]');
+  if (row) row.focus({preventScroll:true});
+}
+function tmSetHost(id){ tmState.host = id; savePrefs(); renderTeammates(); }
+// "Their cloud" is any host the vendor runs: its own cloud or a paid server.
+function tmRows(){
+  return TEAMMATES.filter(function(r){
+    if (tmState.host === 'cloud') return r.hosts.indexOf('vendor') !== -1 || r.hosts.indexOf('theirs') !== -1;
+    if (tmState.host === 'yours') return r.hosts.indexOf('yours') !== -1;
+    return true;
+  }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+}
+function tmHostTags(r){
+  return r.hosts.map(function(h){
+    return '<span class="hosttag h-' + esc(h) + '">' + esc(TEAMMATE_HOST[h].label) + '</span>';
+  }).join('');
+}
+// The table shows the first few items of each " · " list; the detail panel
+// shows them all. Put the item that matters most first in every field. The
+// counts live inside the function: the init IIFE renders this tab before any
+// top-level assignment down here has run.
+function tmBrief(r, key){
+  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, privacy: 3, phoneq: 1 }[key];
+  return cellMeta(r[key].split(' \u00b7 ').slice(0, keep).join(' \u00b7 '));
+}
+function tmRow(r){
+  var sel = tmState.detail === r.id;
+  return '<tr class="pm-row' + (sel ? ' sel' : '') + '" data-tool="' + esc(r.id) + '"' + (sel ? ' aria-current="true"' : '') +
+    ' tabindex="0" onclick="tmSelect(\'' + esc(r.id) + '\')"' +
+    ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tmSelect(\'' + esc(r.id) + '\')}">' +
+    '<td class="pm-tool"><div class="tname">' + esc(r.name) + '</div><div class="tkind">' + esc(r.kind) + '</div></td>' +
+    '<td>' + tmHostTags(r) + '<span class="loc">' + tmBrief(r, 'hostq') + '</span></td>' +
+    '<td><span class="tm-bots">' + esc(TEAMMATE_BOTS[r.bots].label) + '</span><span class="loc">' + tmBrief(r, 'botsq') + '</span></td>' +
+    '<td><span class="loc">' + tmBrief(r, 'models') + '</span></td>' +
+    '<td>' + badge(r.approval, TEAMMATE_APPROVAL[r.approval].label) + '<span class="loc">' + tmBrief(r, 'approvalq') + '</span></td>' +
+    '<td>' + badge(r.scope, TEAMMATE_SCOPE[r.scope].label) + '<span class="loc">' + tmBrief(r, 'scopeq') + '</span></td>' +
+    '<td><span class="loc">' + tmBrief(r, 'privacy') + '</span></td>' +
+    '<td>' + badge('phone' + r.phone, TEAMMATE_PHONE[r.phone].label) + '<span class="loc">' + tmBrief(r, 'phoneq') + '</span></td></tr>';
+}
+function renderTeammates(){
+  var btns = document.getElementById('tmHostBtns');
+  if (btns) btns.innerHTML = TEAMMATE_HOSTPICK.map(function(o){
+    return '<button role="radio" aria-checked="' + (tmState.host === o.id) +
+      '" onclick="tmSetHost(\'' + esc(o.id) + '\')">' + esc(o.label) + '</button>';
+  }).join('');
+  var host = document.getElementById('tmMatrix');
+  if (!host) return;
+  var rows = tmRows();
+  var cols = 8;
+  var html = '<table><caption class="sr-only">AI teammates: each row is an app that keeps named agents working while you are away, grouped by whose agent does the work</caption><thead><tr><th class="pm-tool-h">App</th>' +
+    ['Always-on host', 'Bots', 'Models', 'Approval by default', 'Per-bot access', 'Privacy', 'Phone app'].map(function(l){
+      return '<th><span class="chd">' + esc(l) + '</span></th>';
+    }).join('') + '</tr></thead><tbody>';
+  Object.keys(TEAMMATE_GROUP).forEach(function(g){
+    var inGroup = rows.filter(function(r){ return r.group === g; });
+    if (inGroup.length) html += pmBand(TEAMMATE_GROUP[g].label, inGroup.length, cols) + inGroup.map(tmRow).join('');
+  });
+  if (!rows.length) html += '<tr class="pm-band"><td colspan="' + cols + '">nothing here runs on that kind of host</td></tr>';
+  host.innerHTML = html + '</tbody></table>';
+  var sel = null;
+  rows.forEach(function(r){ if (r.id === tmState.detail) sel = r; });
+  var el = document.getElementById('tmDetail');
+  if (!sel){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  var also = null;
+  if (sel.alsoIn) TABS.forEach(function(t){ if (t.id === sel.alsoIn) also = t; });
+  el.innerHTML = '<div class="dname">' + esc(sel.name) + '</div>' +
+    '<div class="dkind">' + esc(sel.kind + ' · ' + sel.maker + ' · ' + TEAMMATE_GROUP[sel.group].label.toLowerCase()) + '</div>' +
+    '<p class="dnote">' + esc(sel.note) + '</p>' +
+    dgrid([
+      ['Always-on host', tmHostTags(sel) + '<span class="loc">' + cellMeta(sel.hostq) + '</span>'],
+      ['Bots', esc(TEAMMATE_BOTS[sel.bots].label) + '<span class="loc">' + cellMeta(sel.botsq) + '</span>'],
+      ['Models', esc(sel.models)],
+      ['Approval by default', badge(sel.approval, TEAMMATE_APPROVAL[sel.approval].label, true) + '<span class="loc">' + cellMeta(sel.approvalq) + '</span>'],
+      ['Per-bot access', badge(sel.scope, TEAMMATE_SCOPE[sel.scope].label, true) + '<span class="loc">' + cellMeta(sel.scopeq) + '</span>', true],
+      ['Privacy', esc(sel.privacy) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
+      ['Portability', esc(sel.portability)],
+      ['Phone app', badge('phone' + sel.phone, TEAMMATE_PHONE[sel.phone].label, true) + '<span class="loc">' + cellMeta(sel.phoneq) + '</span>'],
+      ['Chat apps', esc(sel.chat)],
+      ['License', esc(sel.license)],
+      ['Maturity', esc(sel.maturity)]
+    ]) +
+    (sel.status && sel.status !== 'verified'
+      ? '<div class="unver">partly unverified — ' + esc(sel.caveat || 'see docs') + '</div>' : '') +
+    '<br><a href="' + esc(sel.url) + '" target="_blank" rel="noopener noreferrer">' + esc(sel.name) + ' <span aria-hidden="true">↗</span></a>' +
+    (sel.privacyUrl ? ' · <a href="' + esc(sel.privacyUrl) + '" target="_blank" rel="noopener noreferrer">privacy <span aria-hidden="true">↗</span></a>' : '') +
+    (sel.repo ? ' · <a href="' + esc(sel.repo) + '" target="_blank" rel="noopener noreferrer">repo <span aria-hidden="true">↗</span></a>' : '') +
+    (also ? ' · <a href="#' + esc(also.hash) + '">also in ' + esc(also.label) + '</a>' : '');
 }
 function pmRenderDetail(){
   var t = null;
