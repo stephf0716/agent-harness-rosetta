@@ -11,7 +11,7 @@ assert.equal(new Set(rows.map(r => r.id)).size, rows.length, 'teammate ids must 
 assert.ok(data.TABS.some(t => t.id === 'teammates' && t.hash === 'bots'), 'the Bots tab must keep its #bots hash');
 assert.match(data.html, /<main id="panel-teammates"/, 'the teammates tab needs its panel');
 
-const required = ['name', 'kind', 'maker', 'hostq', 'botsq', 'models', 'approvalq', 'scopeq', 'phoneq', 'privacy',
+const required = ['name', 'kind', 'maker', 'hostq', 'botsq', 'models', 'approvalq', 'scopeq', 'phoneq', 'stored', 'training', 'tracking',
   'portability', 'chat', 'license', 'maturity', 'note', 'url'];
 const tabIds = new Set(data.TABS.map(t => t.id));
 for (const r of rows) {

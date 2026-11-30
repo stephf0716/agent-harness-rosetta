@@ -278,6 +278,10 @@
      rather than red — a harness that cannot run shell at all is not a risk. */
   .m-ask,.m-conditional{--mc:var(--m-oauth)} .m-free{--mc:var(--m-restr)} .m-notool{--mc:var(--m-native)}
   .pm-shell td .loc{margin-top:5px}
+  .tm-priv{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;min-width:15em}
+  .tm-priv dt{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+  .tm-priv dt:first-child{margin-top:0}
+  .tm-priv dd{margin:1px 0 0;word-break:break-word}
   /* ADEs: how it drives agents, and what the ADE itself costs */
   .m-anycli{--mc:var(--m-local)} .m-adapter{--mc:var(--m-key)}
   .m-adefree{--mc:var(--m-local)} .m-freemium{--mc:var(--m-key)}
@@ -989,6 +993,7 @@ var PROVENANCE = {
 // What's new, newest first. Reader-facing changes only — not copy edits or
 // tooling. `tabs` lists the tabs an entry touched; each renders as a link.
 var CHANGES = [
+  { date: "2026-11-29", tabs: ["teammates"], text: "Bots tab: added Paperclip, which runs a company of agents under a CEO agent. The Privacy column now answers three questions separately: where your data is stored, whether it's used to train AI, and what usage tracking the app sends." },
   { date: "2026-11-29", tabs: ["teammates", "ades"], text: "New Bots tab: twelve AI teammate apps that keep named agents working while you're away, from OpenBot, MausBot and Osaurus to Grok Bot, Claude Duet, dots and Muse, compared on who hosts them, what they ask before acting, how far each bot's access can be limited, and privacy. Orca's new Bots also appear in the ADE tab, and Osaurus in the harness tabs." },
   { date: "2026-11-29", tabs: ["ades", "providers"], text: "Conductor leaves the comparisons after joining Meta. Superset is now Paradev, with updated pricing and chat support, and Orca moves to orca.dev." },
   { date: "2026-11-29", tabs: ["providers"], text: "Gemini CLI sign-in now specifies Code Assist Standard and Enterprise. Individual accounts moved to Antigravity CLI." },
@@ -3010,8 +3015,13 @@ var ADES = [
 // only the bot's instructions enforce it.
 // `phone` is the best way to reach your bots from a phone: a native app in
 // the stores, a beta or invite-only app, a mobile web page, or none.
-// `privacy` reads: where data lives · training · telemetry, short enough for
-// the table; `privacyq` carries the detail the panel adds under it.
+// Privacy is three plain answers, each shown whole in the table under its own
+// label, so keep them short:
+//   stored   = where your bots' data is kept
+//   training = whether the maker (or the model provider) trains AI on it
+//   tracking = what usage analytics or telemetry the app sends, and if it can
+//              be turned off
+// `privacyq` carries the detail the panel adds under them.
 // `alsoIn` names another tab that covers the same product.
 // A ⚠ inside a cell marks a claim the official pages don't confirm, or where
 // they disagree; such rows are status "partial" with a caveat saying which.
@@ -3047,6 +3057,11 @@ var TEAMMATE_PHONE = {
   web:  { label: "Mobile web" },
   none: { label: "No phone app" }
 };
+var TEAMMATE_PRIVACY = [
+  { key: "stored",   label: "Stored" },
+  { key: "training", label: "Trains AI on it?" },
+  { key: "tracking", label: "Usage tracking" }
+];
 var TEAMMATE_HOSTPICK = [
   { id: "all",   label: "Any" },
   { id: "cloud", label: "Their cloud" },
@@ -3060,7 +3075,8 @@ var TEAMMATES = [
     bots: "many", botsq: "roles, messaging, handoffs and shared files · people and bots in shared channels",
     models: "Claude, ChatGPT (via Codex) and Gemini plans · Grok, Cursor, OpenCode and other agents · ACP agents · OpenAI-compatible endpoints · Ollama and LM Studio",
     approval: "full", approvalq: "new agents start at Full access with auto-approve · each agent can be set to Workspace only, Ask first or Full access · approval steps available inside workflows",
-    privacy: "your computer or their EU server · own training not stated · account analytics on by default only in the US, MX, AU, NZ and JP",
+    stored: "your computer, or their EU server", training: "not stated (Google account data never)",
+    tracking: "on by default only in the US, MX, AU, NZ and JP · some anonymous events always sent",
     privacyq: "anonymous install-ID events and error reports are sent even with analytics off · mobile analytics on by default · Google user data never used for training · your model provider's terms apply to prompts",
     portability: "local ZIP export of agent profiles, conversations, queues and attachments, without credentials · imports Grok Bot agents and Hermes profiles, with instructions, skills, routines and memories",
     chat: "Slack · Discord · Telegram · WhatsApp · iPhone and Android apps · Chrome extension",
@@ -3083,7 +3099,8 @@ var TEAMMATES = [
     bots: "many", botsq: "bots run in parallel, each in its own channel · Team plan shares bots, with private chats",
     models: "Claude, Codex and Grok CLI sign-ins · Cursor, Copilot, Kiro, Devin, OpenCode and ~10 more agents · OpenRouter, DeepSeek or any OpenAI- or Anthropic-compatible API",
     approval: "full", approvalq: "new bots start at Full access · per-bot and per-thread levels: Ask, Auto-accept edits, Approve for me or Full access · prompts come from each engine's own permission system",
-    privacy: "your computer or their cloud · training not stated · analytics on by default, opt-out",
+    stored: "your computer, or their cloud", training: "not stated",
+    tracking: "on by default, you can turn it off ⚠",
     privacyq: "PostHog product analytics, off in Settings → General → Usage analytics · the privacy policy still says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
     portability: "encrypted .ombbackup file, without saved sign-ins · imports Grok Bot bots, each writing its own JSON export; routines arrive paused · skills and MCP servers from Claude Code, Codex, Cursor, Gemini, Hermes and OpenClaw · data folder at ~/.openmausbot",
     chat: "Slack on Max and Team plans · Telegram and iMessage coming soon · phone apps by invite",
@@ -3107,7 +3124,8 @@ var TEAMMATES = [
     bots: "many", botsq: "a different model per bot · bots delegate to each other and work in groups",
     models: "Claude Pro/Max and eligible ChatGPT plans · API keys · OpenRouter · Grok · Ollama and LM Studio",
     approval: "asks",
-    privacy: "US, or your server · training not stated · hosted analytics, no opt-out; none when self-hosted",
+    stored: "their US cloud, or your server", training: "not stated",
+    tracking: "always on in their cloud · none when you self-host",
     privacyq: "pseudonymous PostHog usage events on the hosted service · self-hosted installs send nothing unless the operator sets ANALYTICS_PROVIDER · terms limit content use to providing the service · doesn't sell personal information",
     portability: "account zip export and import, e.g. between rakazo.com and your server · imports Grok Bot, OpenClaw, Hermes and pasted ChatGPT, Claude or Gemini text · per-bot JSON export · imported routines arrive paused",
     chat: "Slack · Teams · Telegram, WhatsApp, iMessage and SMS when self-hosted",
@@ -3131,7 +3149,8 @@ var TEAMMATES = [
     bots: "many", botsq: "independent Coworkers with a Chief of Staff · hand work to each other · a cloud screen each",
     models: "Claude Pro/Max or ChatGPT Plus/Pro plans · Anthropic, OpenAI, Google or OpenRouter API keys · Grok · OpenCode",
     approval: "full",
-    privacy: "EU, or your server · providers barred from training · app analytics, no opt-out",
+    stored: "their EU cloud, or your server", training: "model providers may not train on it · Rerun's own use not stated",
+    tracking: "always on, no opt-out",
     privacyq: "PostHog on the web and in the iOS app, with crash reports linked to your account · Rerun's own training not stated",
     portability: "share-link copy with soul, skills, schedules and triggers · imports OpenClaw, Hermes, Grok (grok.com) or any agent over a temporary MCP link · tables as CSV or JSON · no account export stated",
     chat: "no chat-app channel · web, desktop and iPhone apps · WhatsApp from your own number, a $9/mo Cloud add-on",
@@ -3155,7 +3174,8 @@ var TEAMMATES = [
     bots: "many", botsq: "one job per teammate, each with its own apps, memory and rules · shared workspace memory · invite people",
     models: "Claude plans via Claude Code · ChatGPT plans via Codex · model chosen per teammate",
     approval: "full",
-    privacy: "EU · no training · analytics without content",
+    stored: "their EU cloud (Frankfurt)", training: "no",
+    tracking: "on, without your content · opt-out not stated",
     privacyq: "Neon (Frankfurt) and Boat · pseudonymous PostHog analytics, opt-out not stated",
     portability: "skill import from SKILL.md, .skill, .zip or GitHub · library file downloads · no workspace export or agent import stated",
     chat: "no chat-app channel · dashboard and phone web app · each teammate can have its own email address",
@@ -3179,7 +3199,8 @@ var TEAMMATES = [
     bots: "many", botsq: "named agents with roles and faces · a supervisor agent (Michael) assigns the work · shared office memory",
     models: "Claude Code, Codex, Gemini CLI, Antigravity, Grok and 7 more CLIs on your own plans · API keys · Ollama, LM Studio and vLLM",
     approval: "full", approvalq: "new agents start in each CLI's auto or bypass mode: Claude bypassPermissions, Gemini yolo, Codex never asks but stays sandboxed · a pre-checked first-run toggle, overridable per agent · pre-accepts Claude Code's bypass warning in your global ~/.claude/settings.json on every Claude launch",
-    privacy: "your computer or their Fly.io cloud · training not stated · usage data required in official builds ⚠",
+    stored: "your computer, or their Fly.io cloud", training: "not stated",
+    tracking: "always on in official builds ⚠ · none if you build from source",
     privacyq: "the privacy policy says usage events and token counts can't be turned off from v0.5.8 and DO_NOT_TRACK is ignored · TELEMETRY.md and the source still show a Settings opt-out ⚠ · builds from source send nothing · prompts and files aren't sent to HarnessMD",
     portability: "agents, memory and tasks are plain files in a folder you choose · agent export files without keys · imports only its own hire manifests",
     chat: "Slack threads · Telegram · email · no phone app yet",
@@ -3203,7 +3224,8 @@ var TEAMMATES = [
     bots: "many", botsq: "bot groups across paired computers · hand a turn to another bot by mentioning it · teammates can ask, running on your access",
     models: "Claude Code, Codex, Cursor, Copilot, Gemini CLI, Hermes and ~10 more · your plan or API key",
     approval: "full", approvalq: "new bots inherit Orca's Full access chat default · Ask for approval recommended for shared bots · some agents have no approval modes",
-    privacy: "your server · no training · telemetry opt-out",
+    stored: "your server · Orca Cloud holds relayed requests up to 7 days", training: "no",
+    tracking: "on by default, you can turn it off",
     privacyq: "Orca Cloud relays Slack, GitHub and Linear requests and keeps webhook bodies up to 7 days · telemetry off in Settings or with DO_NOT_TRACK",
     portability: "SOUL.md identity and MEMORY.md as plain Markdown · share a bot by link · imports from OpenClaw, Hermes and OpenBot",
     chat: "Slack (one app per bot) · Linear · GitHub · Orca mobile app",
@@ -3227,7 +3249,8 @@ var TEAMMATES = [
     bots: "many", botsq: "named agents with their own prompt, memory and identity · an Orchestrator hands work to them · share agents with teammates in Workspaces",
     models: "local MLX, Apple Foundation and Ollama models · API keys for OpenAI, Anthropic, Gemini, xAI, OpenRouter and more · ChatGPT and xAI sign-in · Claude plans through Claude Code",
     approval: "asks", approvalq: "shell, config changes and sends ask by default · per agent: global setting, Ask or Never Ask · Never Ask still asks before sends, deletes and computer use",
-    privacy: "your Mac · no training on chats · analytics and crash reports on by default, opt-out ⚠",
+    stored: "your computer", training: "no, for chats",
+    tracking: "on by default, you can turn it off ⚠",
     privacyq: "data in ~/.osaurus, with optional SQLCipher encryption · the README says analytics are on by default; the privacy policy describes diagnostics as opt-in ⚠ · Osaurus Cloud inference keeps only usage metadata",
     portability: "agent templates as signed JSON, without secrets · full config export and plaintext backup · imports Claude plugins, Claude Code, Cursor and Gemini agent files, AGENTS.md and MCP configs",
     chat: "Slack · Discord · Telegram · iMessage · WhatsApp · email (beta)",
@@ -3246,14 +3269,40 @@ var TEAMMATES = [
     phoneq: "iPhone and iPad companion in TestFlight beta, relaying to your machine"
   },
   {
+    id: "paperclip", name: "Paperclip", kind: "paperclip.ing", maker: "Paperclip Labs",
+    group: "byo", hosts: ["theirs", "yours"],
+    hostq: "your own computer or server, free · install as a background service, or deploy with Docker · Paperclip Cloud is an invite-only beta, free for now, price not published",
+    bots: "many", botsq: "a company of agents on a strict org chart under a CEO agent · work moves as tickets that one agent owns at a time · managers delegate and can hire agents",
+    models: "Claude Code and Codex on your plan or API key · Cursor, Gemini CLI, OpenCode, Pi, Hermes, OpenClaw, Grok Build and more · any shell command or HTTP webhook",
+    approval: "full", approvalq: "Claude Code agents start with --dangerously-skip-permissions and Codex agents bypass approvals and their sandbox · you approve the CEO's first strategy · optional review and approval steps per ticket, hire approvals off by default ⚠ · dollar budgets with hard stops, but subscription usage counts as $0",
+    stored: "your computer or server, in a built-in database", training: "not stated ⚠",
+    tracking: "anonymous usage data on by default, you can turn it off",
+    privacyq: "data in ~/.paperclip, or a Postgres you point it at · turn telemetry off with PAPERCLIP_TELEMETRY_DISABLED=1 or DO_NOT_TRACK=1 · Paperclip says telemetry carries no prompts, ticket text, file paths or secrets · PostHog analytics and session replay only on Paperclip Cloud · the privacy policy rules out training on Google and Slack data but mentions anonymized data for model training ⚠ · prompts go to each agent's model provider",
+    portability: "export and import a whole company as Markdown files (COMPANY.md, AGENT.md, SKILL.md), from a folder or GitHub · secrets left out · imported agents start paused · no import from other bot apps stated",
+    chat: "Slack, Teams, Telegram, Discord and GitHub bots per agent, experimental and off by default · built-in Agent Chat",
+    license: "MIT",
+    maturity: "v2026.1117.0 on 18 Nov 2026 · ~118k GitHub stars",
+    note: "Runs a company of agents: a CEO agent turns your goal into tickets, managers hand them down an org chart, and each agent wakes on a schedule, a new assignment or a mention. Free to run on your own machine, which must stay on. Claude Code and Codex agents skip their approval prompts by default; budgets and ticket reviews are the checks.",
+    url: "https://paperclip.ing/",
+    privacyUrl: "https://paperclip.ing/privacy/",
+    repo: "https://github.com/paperclipai/paperclip",
+    status: "partial",
+    caveat: "Its docs disagree on whether hiring an agent needs your approval; the code defaults to no. The privacy policy doesn't clearly rule out training on your data.",
+    scope: "perbot",
+    scopeq: "own working folder per agent, with optional git worktrees · secrets, budgets and app connections set per agent · local agents run on the Paperclip machine with no sandbox unless you add one (E2B, Daytona, Modal and others) · Codex gets its own home folder per agent",
+    phone: "web",
+    phoneq: "installable mobile web app · no native app · reaching a self-hosted install from your phone needs login mode or Tailscale"
+  },
+  {
     id: "grokbot", name: "Grok Bot", kind: "x.ai/bot", maker: "xAI",
     group: "vendor", hosts: ["vendor"],
     hostq: "included with X Subscription Premium $30, Super $100 or Ultra $200 a month, also per team seat · not in Free or Plus · one cloud computer shared by your bots",
     bots: "many", botsq: "~50 bots per account, six per group chat · bots bring in other bots · share a bot with your team",
     models: "Grok Bot picks the model per task, first- or third-party · own keys not stated",
     approval: "asks", approvalq: "Auto Review on by default · Ask first and Allow automatically rules, Ask first wins · routine email waits as a draft",
-    privacy: "US cloud · no training in Cursor Privacy Mode; individual default not stated ⚠ · no customer telemetry feed",
-    privacyq: "training opt-out follows your Cursor account; Privacy Mode is on by default for Enterprise teams · requests may go to third-party models on Cursor's sub-processor list · Legacy Privacy Mode isn't supported",
+    stored: "their cloud · region not stated", training: "follows your Cursor account setting · default for individuals not stated ⚠",
+    tracking: "not documented",
+    privacyq: "training opt-out follows your Cursor account; Privacy Mode is on by default for Enterprise teams · requests may go to third-party models on Cursor's sub-processor list · Legacy Privacy Mode isn't supported · the security page names no storage region and says nothing about usage tracking; it defers to Cursor's privacy policy",
     portability: "no self-serve export · OpenBot, MausBot and Rakazo import bots that write out their own setup · templates share skills and routines, not memory · per-file downloads",
     chat: "Slack · Teams · X and X Chat · Google Meet, Zoom and Teams calls",
     license: "proprietary",
@@ -3275,7 +3324,8 @@ var TEAMMATES = [
     bots: "one", botsq: "one ongoing thread, with topic channels that share memory",
     models: "Opus 5.5 · no model choice or own keys",
     approval: "asks", approvalq: "asks before sending, paying, signing or deleting · payments, deletions and account creation can't be set to stop asking · scheduled tasks may not ask first ⚠",
-    privacy: "Anthropic cloud · training follows your Claude setting · no Duet telemetry setting documented",
+    stored: "Anthropic's cloud", training: "follows your Claude setting, opt out in Settings → Privacy",
+    tracking: "usage and log data collected · no off switch documented",
     privacyq: "opt out of training under Settings → Privacy · usage and log data collected under Anthropic's privacy policy; only analytics cookies can be refused · deleted chats removed within 30 days · Duet never sees your passwords",
     portability: "Claude's data export doesn't say whether it includes Duet · memory, skills and apps shared with your Claude account · deleting your history or account wipes it",
     chat: "its own iOS and Android app, and claude.ai on the web · Slack only as a connected app",
@@ -3298,7 +3348,8 @@ var TEAMMATES = [
     bots: "one", botsq: "one personal dot per member for now · teams of dots are on the roadmap",
     models: "GPT-6 Astra and GPT-6.1 Terra · no model choice or own keys",
     approval: "asks", approvalq: "Custom Rules allow, ask or block · auto-review of planned steps · deletion, password changes and money transfers always need you",
-    privacy: "OpenAI US · trains by default, opt-out · no telemetry switch stated",
+    stored: "OpenAI's US cloud", training: "yes by default on personal plans, you can opt out · never on Business",
+    tracking: "no off switch documented",
     privacyq: "personal plans follow Improve the model for everyone; Business data isn't used · dot context is kept as long as the dot exists",
     portability: "ChatGPT data export · dot memories can't be viewed or edited",
     chat: "Slack · Teams · texting beta in the US, Canada and Mexico · ChatGPT on web, desktop and mobile",
@@ -3321,7 +3372,8 @@ var TEAMMATES = [
     bots: "one", botsq: "one agent per person, with side chats and spaces",
     models: "Muse Spark · no model choice or own keys",
     approval: "asks", approvalq: "a separate Sentinel agent approves anything that reaches the internet · asks before sending or buying · per-connector permissions",
-    privacy: "Meta cloud · trains by default, opt-out · activity data, no switch stated",
+    stored: "Meta's cloud", training: "yes by default, you can opt out, past chats included",
+    tracking: "activity data collected · no off switch documented",
     privacyq: "the opt-out also covers past chats · conversations kept from Meta ad systems · resetting Muse deletes its data",
     portability: "Download your Muse data: chats, files and agent info · MEMORY.md, Soul.md and Identity.md you can read and edit · account export via Accounts Center",
     chat: "WhatsApp (testing, limited countries) · iOS, Android, web and desktop",
@@ -4201,8 +4253,15 @@ function tmHostTags(r){
 // counts live inside the function: the init IIFE renders this tab before any
 // top-level assignment down here has run.
 function tmBrief(r, key){
-  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, privacy: 3, phoneq: 1 }[key];
+  var keep = { hostq: 1, botsq: 1, models: 2, approvalq: 1, scopeq: 2, phoneq: 1 }[key];
   return cellMeta(r[key].split(' \u00b7 ').slice(0, keep).join(' \u00b7 '));
+}
+// The three privacy answers, each under its label. The table and the panel
+// both show them whole.
+function tmPrivacy(r){
+  return '<dl class="tm-priv">' + TEAMMATE_PRIVACY.map(function(f){
+    return '<dt>' + esc(f.label) + '</dt><dd>' + cellMeta(r[f.key]) + '</dd>';
+  }).join('') + '</dl>';
 }
 function tmRow(r){
   var sel = tmState.detail === r.id;
@@ -4215,7 +4274,7 @@ function tmRow(r){
     '<td><span class="loc">' + tmBrief(r, 'models') + '</span></td>' +
     '<td>' + badge(r.approval, TEAMMATE_APPROVAL[r.approval].label) + '<span class="loc">' + tmBrief(r, 'approvalq') + '</span></td>' +
     '<td>' + badge(r.scope, TEAMMATE_SCOPE[r.scope].label) + '<span class="loc">' + tmBrief(r, 'scopeq') + '</span></td>' +
-    '<td><span class="loc">' + tmBrief(r, 'privacy') + '</span></td>' +
+    '<td>' + tmPrivacy(r) + '</td>' +
     '<td>' + badge('phone' + r.phone, TEAMMATE_PHONE[r.phone].label) + '<span class="loc">' + tmBrief(r, 'phoneq') + '</span></td></tr>';
 }
 function renderTeammates(){
@@ -4254,7 +4313,7 @@ function renderTeammates(){
       ['Models', esc(sel.models)],
       ['Approval by default', badge(sel.approval, TEAMMATE_APPROVAL[sel.approval].label, true) + '<span class="loc">' + cellMeta(sel.approvalq) + '</span>'],
       ['Per-bot access', badge(sel.scope, TEAMMATE_SCOPE[sel.scope].label, true) + '<span class="loc">' + cellMeta(sel.scopeq) + '</span>', true],
-      ['Privacy', esc(sel.privacy) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
+      ['Privacy', tmPrivacy(sel) + (sel.privacyq ? '<span class="loc">' + cellMeta(sel.privacyq) + '</span>' : ''), true],
       ['Portability', esc(sel.portability)],
       ['Phone app', badge('phone' + sel.phone, TEAMMATE_PHONE[sel.phone].label, true) + '<span class="loc">' + cellMeta(sel.phoneq) + '</span>'],
       ['Chat apps', esc(sel.chat)],
