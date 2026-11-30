@@ -993,6 +993,7 @@ var PROVENANCE = {
 // What's new, newest first. Reader-facing changes only — not copy edits or
 // tooling. `tabs` lists the tabs an entry touched; each renders as a link.
 var CHANGES = [
+  { date: "2026-11-29", tabs: ["teammates"], text: "Bots tab: MausBot's iPhone app is now in the App Store, so it moves from invite-only to a phone app. Its Android app is still by invite." },
   { date: "2026-11-29", tabs: ["teammates"], text: "Bots tab: added Paperclip, which runs a company of agents under a CEO agent. The Privacy column now answers three questions separately: where your data is stored, whether it's used to train AI, and what usage tracking the app sends." },
   { date: "2026-11-29", tabs: ["teammates", "ades"], text: "New Bots tab: twelve AI teammate apps that keep named agents working while you're away, from OpenBot, MausBot and Osaurus to Grok Bot, Claude Duet, dots and Muse, compared on who hosts them, what they ask before acting, how far each bot's access can be limited, and privacy. Orca's new Bots also appear in the ADE tab, and Osaurus in the harness tabs." },
   { date: "2026-11-29", tabs: ["ades", "providers"], text: "Conductor leaves the comparisons after joining Meta. Superset is now Paradev, with updated pricing and chat support, and Orca moves to orca.dev." },
@@ -3103,7 +3104,7 @@ var TEAMMATES = [
     tracking: "on by default, you can turn it off ⚠",
     privacyq: "PostHog product analytics, off in Settings → General → Usage analytics · the privacy policy still says the apps carry no third-party analytics SDKs ⚠ · prompts go straight to your model provider",
     portability: "encrypted .ombbackup file, without saved sign-ins · imports Grok Bot bots, each writing its own JSON export; routines arrive paused · skills and MCP servers from Claude Code, Codex, Cursor, Gemini, Hermes and OpenClaw · data folder at ~/.openmausbot",
-    chat: "Slack on Max and Team plans · Telegram and iMessage coming soon · phone apps by invite",
+    chat: "Slack on Max and Team plans · Telegram and iMessage coming soon · iPhone app in the App Store",
     license: "Apache-2.0",
     maturity: "~29k GitHub stars · Windows signing pending",
     note: "Calls itself the open-source Grok Bot alternative. It runs the agent CLIs already on your computer, with your own sign-ins and no proxy. Bots stop when that computer sleeps, so the paid Cloud plan or your own server keeps them going.",
@@ -3114,8 +3115,8 @@ var TEAMMATES = [
     caveat: "Its privacy policy says the apps carry no third-party analytics SDKs, but the source loads PostHog analytics, on until you turn it off.",
     scope: "perbot",
     scopeq: "approval level per bot and per thread · per-bot app grants, secrets and MCP servers · own folder, not a sandbox: every bot's shell runs as the same OS user · optional container desktop per bot; the Local VM is shared by default · new bots start with every app tool",
-    phone: "beta",
-    phoneq: "Android and iOS companion apps by invite from its Discord, not in public stores · the phone is a remote for bots on your computer"
+    phone: "app",
+    phoneq: "iPhone app in the App Store, MausBot: Private AI Agents · Android app by invite from its Discord, not in Google Play · the phone is a remote for bots on your computer"
   },
   {
     id: "rakazo", name: "Rakazo", kind: "rakazo.com", maker: "Elie Steinbock",
